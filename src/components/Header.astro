@@ -100,6 +100,13 @@ function isCurrent(href: string) {
       color 150ms ease;
   }
 
+  /* The narrowest phones (under 360px): slimmer pills so all four links fit on one row. */
+  @media (max-width: 22.5rem) {
+    nav a {
+      padding-inline: 0.55rem;
+    }
+  }
+
   nav a:hover {
     background-color: var(--color-bg-2);
     color: var(--color-text);

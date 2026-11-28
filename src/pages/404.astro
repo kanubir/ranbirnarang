@@ -5,7 +5,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Page not found" description="The page you're looking for doesn't exist or has moved.">
-  <h1>Page not found</h1>
-  <p>The page you're looking for doesn't exist or has moved.</p>
-  <p><a href="/">Go to the home page</a></p>
+  {/* "prose" spaces the heading, text and link, matching the contact thank-you page. */}
+  <article class="prose">
+    <h1>Page not found</h1>
+    <p>The page you're looking for doesn't exist or has moved.</p>
+    <p><a href="/">Go to the home page</a></p>
+  </article>
 </BaseLayout>

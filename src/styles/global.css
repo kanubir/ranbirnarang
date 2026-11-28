@@ -100,6 +100,10 @@
 html {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  /* Needed for body's overflow-x: clip (section 3) to work. Without an overflow value here, the
+     browser moves body's value up to the window, where "clip" turns into "hidden", which still
+     lets the page be scrolled sideways (e.g. by touch). With this line, body keeps its own clip. */
+  overflow-x: clip;
 }
 
 img,

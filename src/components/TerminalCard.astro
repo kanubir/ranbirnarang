@@ -98,6 +98,18 @@
     }
   }
 
+  /* Phones: slightly smaller text and padding, so each line fits on one row from 375px up
+     (a wrapped line looks less like a real terminal). */
+  @media (max-width: 30rem) {
+    .terminal {
+      font-size: 0.8rem;
+    }
+
+    .lines p {
+      padding-inline: var(--space-3);
+    }
+  }
+
   /* A slight tilt on wide screens only; on phones it sits straight under the text. */
   @media (min-width: 56rem) {
     .terminal {
