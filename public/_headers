@@ -1,0 +1,40 @@
+# Security headers, added by Cloudflare to every response it serves from dist/.
+# Docs: https://developers.cloudflare.com/workers/static-assets/headers/
+#
+# Format: a URL pattern on its own line, then indented "Header-Name: value" lines.
+# Every rule whose pattern matches a request applies, top to bottom. If two rules set the same
+# header, Cloudflare joins the values with a comma (for a CSP that means two policies, both
+# enforced), so the contact rule first removes the general CSP ("! Content-Security-Policy").
+#
+# What each header does:
+#   Content-Security-Policy      the allow-list of where a page may load things from:
+#     default-src 'self'           fallback for every resource type not listed: this site only
+#     img-src 'self'               images only from this site
+#     object-src 'none'            no plugins (<object>, <embed>)
+#     base-uri 'self'              an injected <base> tag can't redirect relative links elsewhere
+#     form-action ... formspree    an injected form can only send data here or to Formspree
+#     frame-ancestors 'none'       no other site may show these pages inside a frame (clickjacking)
+#     upgrade-insecure-requests    any stray http:// request is made over https://
+#     (contact page only) script-src / frame-src challenges.cloudflare.com = Turnstile's script
+#     and iframe; connect-src formspree.io = the form's background submit (fetch).
+#   Strict-Transport-Security    HTTPS only for the next year. "preload" is left out on purpose:
+#                                getting onto browsers' preload list is easy, getting off takes months.
+#   X-Content-Type-Options       use each file's declared type, never guess (no "this text is a script").
+#   Referrer-Policy              other sites see only my domain, not the full page address. Formspree's
+#                                "Restrict to Domain" check needs at least this much.
+#   Permissions-Policy           camera, microphone and location switched off.
+#   Cross-Origin-Opener-Policy   windows this site opens (or that open it) can't reach into its pages.
+#   X-Frame-Options              older browsers' version of frame-ancestors 'none'.
+
+/*
+  Content-Security-Policy: default-src 'self'; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io; frame-ancestors 'none'; upgrade-insecure-requests
+  Strict-Transport-Security: max-age=31536000; includeSubDomains
+  X-Content-Type-Options: nosniff
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=()
+  Cross-Origin-Opener-Policy: same-origin
+  X-Frame-Options: DENY
+
+/contact/
+  ! Content-Security-Policy
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://formspree.io; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io; frame-ancestors 'none'; upgrade-insecure-requests
