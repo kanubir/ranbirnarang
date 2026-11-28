@@ -29,6 +29,8 @@ const isDefaultImage = image === '/og-default.png';
 <title>{fullTitle}</title>
 <meta name="description" content={description} />
 <link rel="canonical" href={canonicalURL} />
+{/* Points crawlers to the list of every page (made by @astrojs/sitemap at build time). */}
+<link rel="sitemap" href="/sitemap-index.xml" />
 {/* Favicon: my "R" in white on the brand teal, the same in light and dark mode.
     favicon.ico holds 16, 32 and 48 px versions; iPhones use apple-touch-icon.png (180×180)
     when the site is added to a home screen. */}
