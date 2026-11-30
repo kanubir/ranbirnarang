@@ -5,7 +5,7 @@ import '../styles/global.css';
 import BaseHead from '../components/BaseHead.astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import { SITE } from '../config';
+import { SITE, ANALYTICS } from '../config';
 
 // The same props as BaseHead; the layout passes them straight through.
 interface Props {
@@ -34,6 +34,20 @@ const { title, description, image, type } = Astro.props;
       <slot />
     </main>
     <Footer />
+    {/* Cloudflare Web Analytics (snippet from the dashboard), before </body> as Cloudflare advises.
+        Production builds only, so `npm run dev` never counts my own visits.
+        is:inline = output the tag exactly as written (Astro doesn't bundle a third-party script).
+        type="module" makes it load in the background and run after the page is parsed. */}
+    {
+      import.meta.env.PROD && (
+        <script
+          is:inline
+          type="module"
+          src="https://static.cloudflareinsights.com/beacon.min.js"
+          data-cf-beacon={JSON.stringify({ token: ANALYTICS.cloudflareToken })}
+        />
+      )
+    }
   </body>
 </html>
 

@@ -36,3 +36,11 @@ export const CONTACT = {
   // The SECRET key lives only in Formspree's dashboard, never in this repo.
   turnstileSiteKey: '0x4AAAAAAFQ-67EHBTc2sVIw',
 } as const;
+
+// Cloudflare Web Analytics: privacy-friendly visit counts (no cookies, no personal data).
+// The token is public by design (it's in every page's HTML) and only lets pages SEND page views.
+// It's tied to the hostname in SITE.url: when the custom domain replaces workers.dev at launch,
+// update the site's hostname in the Cloudflare dashboard (or create a new site and paste its token here).
+export const ANALYTICS = {
+  cloudflareToken: '27ca1cd53e1f498b8efcc34cf9865341',
+} as const;
