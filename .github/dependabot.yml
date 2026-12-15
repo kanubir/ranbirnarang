@@ -1,0 +1,43 @@
+# Dependabot: opens pull requests that update my dependencies. CI (Build and check) must pass
+# before any of them can merge (ruleset "main: require CI").
+#
+# Two kinds of updates:
+#   - Version updates (configured below): a monthly batch, so I stay current without constant noise.
+#   - Security updates (turned on in repo settings): opened as soon as a vulnerability is published,
+#     separately from this schedule. Merge those promptly once CI is green.
+#
+# Before merging: read the changelog of any major version bump, and for any package I don't
+# recognise, check its npm page (downloads, maintainers, repository link). Typo-named copies of
+# popular packages are a real attack.
+# Docs: https://docs.github.com/en/code-security/dependabot/working-with-dependabot/dependabot-options-reference
+
+version: 2
+
+updates:
+  # npm packages (package.json / package-lock.json).
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: monthly
+    # Only propose versions that have been public for 7 days. Most malicious releases are caught
+    # and pulled within days, so waiting a week avoids installing one. (Security updates ignore this.)
+    cooldown:
+      default-days: 7
+    groups:
+      # All minor and patch updates (no breaking changes, by semantic versioning) in ONE pull request.
+      # Major updates (possible breaking changes) still come one per pull request, so each gets read.
+      npm-minor-and-patch:
+        patterns: ['*']
+        update-types: [minor, patch]
+
+  # GitHub Actions used in .github/workflows/. Keeps the commit-SHA pins (and their # vX.Y.Z
+  # comments) up to date.
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
+    cooldown:
+      default-days: 7
+    groups:
+      github-actions:
+        patterns: ['*']
