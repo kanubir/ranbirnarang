@@ -23,6 +23,12 @@ updates:
     # and pulled within days, so waiting a week avoids installing one. (Security updates ignore this.)
     cooldown:
       default-days: 7
+    ignore:
+      # TypeScript 7: @astrojs/check (the type checker behind `astro check`) only supports
+      # TypeScript 5 and 6 (peer "typescript ^5 || ^6"), so `npm ci` refuses 7. Remove this rule
+      # once `npm view @astrojs/check peerDependencies` includes 7. Minor/patch 6.x still update.
+      - dependency-name: typescript
+        update-types: ['version-update:semver-major']
     groups:
       # All minor and patch updates (no breaking changes, by semantic versioning) in ONE pull request.
       # Major updates (possible breaking changes) still come one per pull request, so each gets read.
