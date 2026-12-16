@@ -8,6 +8,13 @@
   // first deploy date so future Cloudflare changes can't alter the site.
   "compatibility_date": "2026-10-03",
 
+  // Serve the site only at its custom domain (ranbirnarang.com, attached in the dashboard).
+  // Turn off the default <name>.<account>.workers.dev address and the per-version
+  // preview addresses on workers.dev, so no second copy of the site exists.
+  // Set here, not only in the dashboard: each deploy applies this file's values.
+  "workers_dev": false,
+  "preview_urls": false,
+
   // Serve the files Astro builds into dist/.
   "assets": {
     "directory": "./dist",
