@@ -7,8 +7,8 @@ export const SITE = {
   role: 'Software Engineering Lead',
   description:
     "I am Ranbir Singh Narang, a Software Engineering Lead, building with Cloud and AI.",
-  // The live address. Switch to the custom domain at launch (build plan 12.1).
-  url: 'https://ranbirnarang.cloudflare-yeah724.workers.dev',
+  // The live address: canonical URLs, the sitemap, robots.txt and the share image all use it.
+  url: 'https://ranbirnarang.com',
   locale: 'en-CA',
 } as const;
 
@@ -39,8 +39,8 @@ export const CONTACT = {
 
 // Cloudflare Web Analytics: privacy-friendly visit counts (no cookies, no personal data).
 // The token is public by design (it's in every page's HTML) and only lets pages SEND page views.
-// It's tied to the hostname in SITE.url: when the custom domain replaces workers.dev at launch,
-// update the site's hostname in the Cloudflare dashboard (or create a new site and paste its token here).
+// It's tied to a hostname in the Cloudflare dashboard (Web Analytics → Manage site), which must
+// match SITE.url's hostname. If the domain ever changes, update it there or create a new site and token.
 export const ANALYTICS = {
   cloudflareToken: '27ca1cd53e1f498b8efcc34cf9865341',
 } as const;
