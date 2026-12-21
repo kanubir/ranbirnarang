@@ -330,8 +330,11 @@ hr {
     padding: 0;
   }
 
+  /* White paper: drop the screen's warm page colour, so the PDF looks the same whether or not
+     the print settings include backgrounds (the headless Chrome command prints them). */
   body {
     font-size: 11pt;
+    background-color: transparent;
   }
 
   a {
