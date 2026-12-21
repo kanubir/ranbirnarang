@@ -1,9 +1,11 @@
-# CI: on every push to main and every pull request, GitHub checks the site on a fresh machine.
-# If any step fails, the run turns red and (once the ruleset requires it) the change can't merge.
+# CI: on every push to main, every pull request and once a week, GitHub checks the site on a
+# fresh machine. If any step fails, the run turns red, and a red pull request can't merge
+# (the "main: require CI" ruleset).
 #
 # Security rules for this public repo:
-#   - Triggers are push and pull_request only. Never pull_request_target: it runs code from
-#     other people's forks with this repo's permissions.
+#   - Triggers: push, pull_request, a weekly schedule and a manual "Run workflow" button.
+#     Never pull_request_target: it runs code from other people's forks with this repo's
+#     permissions.
 #   - The token each run gets is read-only (permissions below), so even a compromised step
 #     can't push code or change settings.
 #   - Every action is pinned to a full commit SHA (the version is in the comment). A tag like
@@ -16,6 +18,14 @@ on:
   push:
     branches: [main]
   pull_request:
+  # Weekly, so a security advisory published while no code changes still turns main red.
+  # Mondays 06:17 UTC: an odd minute, because GitHub's queues are busiest on the hour.
+  # GitHub emails failures to whoever last edited this cron line, and pauses schedules in
+  # public repos after 60 days without commits.
+  schedule:
+    - cron: '17 6 * * 1'
+  # Lets me start a run by hand: Actions → CI → Run workflow (needs write access to the repo).
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -28,7 +38,8 @@ concurrency:
 jobs:
   check:
     name: Build and check
-    runs-on: ubuntu-latest
+    # A fixed image version: ubuntu-latest moves to a new release without warning.
+    runs-on: ubuntu-24.04
     timeout-minutes: 10
 
     steps:
@@ -52,11 +63,6 @@ jobs:
       - name: Check for known vulnerabilities (high or critical)
         run: npm audit --audit-level=high
 
-      - name: Type-check
-        run: npx astro check
-
-      - name: Build
-        run: npm run build
-
-      - name: Check internal links
-        run: npm run check:links
+      # The same command I run locally: type-check, build, then check internal links.
+      - name: Type-check, build and check links
+        run: npm run check
