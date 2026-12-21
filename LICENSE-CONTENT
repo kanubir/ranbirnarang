@@ -1,0 +1,30 @@
+Content License
+
+Copyright (c) 2026 Ranbir Singh Narang. All rights reserved.
+
+This repository holds two kinds of material:
+
+- The code: the site's source, configuration, scripts and styles. It is
+  licensed under the MIT License in `LICENSE`, and you're welcome to reuse it.
+
+- The content: my writing, my resume and my images. It stays all rights
+  reserved, which means it may not be copied, republished or adapted without
+  my written permission. Quoting a short passage with a link back to the
+  original page is welcome.
+
+The content is:
+
+- src/content/                 blog posts and portfolio entries, with their images
+- src/data/resume.ts           my resume
+- public/resume.pdf            my resume as a PDF
+- src/assets/                  photos and images
+- public/og-default.png        the site's share image
+- public/favicon.ico,
+  public/apple-touch-icon.png  my "R" mark
+- the written text of the site's pages in src/pages/ (the words; the page code
+  around them is covered by the MIT License)
+
+Third-party material keeps its own license:
+
+- public/fonts/                Manrope and JetBrains Mono, under the SIL Open Font
+                               License 1.1 (see the LICENSE-*.txt files beside them)
