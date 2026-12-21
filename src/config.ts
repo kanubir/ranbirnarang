@@ -42,5 +42,5 @@ export const CONTACT = {
 // It's tied to a hostname in the Cloudflare dashboard (Web Analytics → Manage site), which must
 // match SITE.url's hostname. If the domain ever changes, update it there or create a new site and token.
 export const ANALYTICS = {
-  cloudflareToken: '27ca1cd53e1f498b8efcc34cf9865341',
+  cloudflareToken: '27ca1cd53e1f498b8efcc34cf9865341', // gitleaks:allow (public by design, see above)
 } as const;

@@ -1,0 +1,5 @@
+# Known-safe gitleaks findings (one fingerprint per line: commit:file:rule:line).
+# The Cloudflare Web Analytics token in src/config.ts is public by design: it's in every page's
+# HTML and can only send page views. From this commit on, the line itself carries a
+# `gitleaks:allow` comment; this entry covers the copy in the commit that first added it.
+f2b22d52241b9943bc9cc12eb159f493e3eefbb0:src/config.ts:generic-api-key:45
