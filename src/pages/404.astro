@@ -5,6 +5,10 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 ---
 
 <BaseLayout title="Page not found" description="The page you're looking for doesn't exist or has moved.">
+  {/* Keep this page out of search results. Missing addresses get it with a 404 status, which search
+      engines never index, but the file is also reachable at /404 with a 200 status. */}
+  <meta name="robots" content="noindex" slot="head" />
+
   {/* "prose" spaces the heading, text and link, matching the contact thank-you page. */}
   <article class="prose">
     <h1>Page not found</h1>
