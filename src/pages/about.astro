@@ -19,7 +19,7 @@ const person = {
 
 <BaseLayout
   title="About"
-  description="Technical lead with 10+ years of experience building backend and distributed systems, based in Toronto."
+  description="Technical lead with 13 years in software engineering, most of it building backend systems for telecom platforms. Now focused on cloud and AI, based in Toronto."
 >
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(person)} />
 
@@ -37,14 +37,14 @@ const person = {
       priority
     />
     <p>
-      I am a technical lead with 10+ years of experience building backend and distributed systems.
-      I design systems that stay reliable at scale, and I like to stay hands-on with the code while
-      guiding the team.
+      Hello, I'm Ranbir, a technical lead with 13 years in software engineering. Most of that time
+      I've spent building backend systems at telecom scale: for the last seven years, at IBM and
+      Bell Canada, on the Mobility and Residential Services platforms.
     </p>
     <p>
-      Most recently, I worked at IBM / Bell Canada, where I helped design and build the Mobility and
-      Residential Services platforms that serve millions of customers. Earlier in my career, I
-      worked across several industries, including logistics, real estate, and banking systems.
+      I started my career as a developer, and over the years grew into designing distributed
+      systems, microservices, and event-driven architecture, leading and mentoring engineering teams
+      along the way. Before telecom, I worked on systems for logistics, real estate, and banking.
     </p>
 
     <h2>What I work with</h2>
@@ -55,18 +55,39 @@ const person = {
       with Jinja2, Tailwind, and daisyUI.
     </p>
 
-    <h2>What I am building now</h2>
+    <h2>Now</h2>
     <p>
-      I am starting a consulting practice that helps teams put cloud and AI to practical use. I am
-      also building a platform where anyone can learn and upskill in AI.
+      These days my focus is cloud and AI. I'm moving into AI engineering by building things end to
+      end and running them in production, and I share what I'm building and learning as I go.
+    </p>
+    {/* The Upskill to AI link opens in a new tab, like the footer's links; rel="noopener" stops the
+        new page from controlling this one. The space before the link stays on the same line: Astro
+        drops whitespace that is only a line break before a tag. */}
+    <p>
+      I'm also creating <a href="https://upskilltoai.ca" target="_blank" rel="noopener">Upskill to AI<span class="visually-hidden"> (opens in a new tab)</span></a>,
+      a free path that helps other engineers make the same move. And I'm open to consulting
+      conversations with teams who want help with their systems, or with where AI fits.
     </p>
 
     <h2>Outside work</h2>
-    <p>I am based in Toronto, Ontario. I enjoy tennis and travel.</p>
+    <p>
+      I'm a long-term investor with a particular interest in value investing. I love to travel, and
+      you'll often find me on a tennis court. I'm based in Toronto, Ontario.
+    </p>
+
+    {/* Every page ends with a next step (redesign principle: no dead ends). */}
+    <p class="next-step">
+      <a class="button button-primary" href="/contact">Let's talk <span aria-hidden="true">→</span></a>
+    </p>
   </article>
 </BaseLayout>
 
 <style>
+  /* Space above the closing button, so it reads as the page's next step. */
+  .next-step {
+    margin-top: var(--space-6);
+  }
+
   /* Round photo above the text on phones... */
   .portrait {
     width: 160px;
