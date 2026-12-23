@@ -3,11 +3,12 @@
 // correct (see CLAUDE.md) and show no cloud addresses, project IDs, region names or secret names.
 //
 // What it shows:
-//   request path (solid vermilion):   Visitor → Cloudflare Worker (custom domain) → Cloud Run
-//                                     (FastAPI · Docker) → Neon Postgres
+//   request path (solid vermilion):   Visitor → Cloudflare Worker (custom domain) → FastAPI app
+//                                     (Docker · Cloud Run) → Neon Postgres
 //   build and deploy (dashed teal):   Repo (app + curriculum) → GitHub Actions (build & test)
-//                                     → Cloud Run (deploy, no stored keys)
-//   boxes: vermilion = my code (Cloudflare Worker, which runs my own script; Cloud Run; Repo);
+//                                     → FastAPI app on Cloud Run (deploy, no stored keys)
+//   boxes: vermilion = my code (Cloudflare Worker, which runs my own script; the FastAPI app,
+//          which runs in Docker on Cloud Run, a managed platform; Repo);
 //          dashed grey = a managed service (Neon Postgres, GitHub Actions); plain = Visitor
 //
 // Drawn like an ink sketch in a notebook: ink outlines and text on the surface colour with a faint
@@ -20,7 +21,7 @@
   <svg
     class="bp bp-wide"
     role="img"
-    aria-label="Figure 1, how Upskill to AI runs. Request path: a visitor reaches a Cloudflare Worker on the custom domain, which forwards to Cloud Run, running the FastAPI app in Docker, which uses a Neon Postgres database. Build and deploy path: the repo, holding the app and the curriculum, is built and tested by GitHub Actions, which deploys to Cloud Run without stored keys. The Cloudflare Worker, Cloud Run and the repo are my code; Neon Postgres and GitHub Actions are managed services."
+    aria-label="Figure 1, how Upskill to AI runs. Request path: a visitor reaches a Cloudflare Worker on the custom domain, which forwards to the FastAPI app, running in Docker on Cloud Run, which uses a Neon Postgres database. Build and deploy path: the repo, holding the app and the curriculum, is built and tested by GitHub Actions, which deploys to Cloud Run without stored keys. The Cloudflare Worker, the FastAPI app and the repo are my code; Neon Postgres and GitHub Actions are managed services."
     viewBox="0 0 560 360"
   >
     <defs>
@@ -39,15 +40,15 @@
     <rect x="16" y="16" width="528" height="328" fill="url(#bp-w-grid)" />
     <text class="bp-title" x="36" y="52">FIG. 01 — HOW UPSKILL TO AI RUNS</text>
 
-    <!-- Request path: Visitor → Cloudflare Worker → Cloud Run → Neon Postgres -->
+    <!-- Request path: Visitor → Cloudflare Worker → FastAPI app → Neon Postgres -->
     <rect class="bp-plain" x="36" y="92" width="72" height="52" rx="7" /><text class="bp-label" x="72" y="122">Visitor</text>
     <rect class="bp-mine" x="136" y="92" width="124" height="52" rx="7" />
     <text class="bp-label" x="198" y="115">Cloudflare Worker</text><text class="bp-sub" x="198" y="131">custom domain</text>
     <rect class="bp-mine" x="288" y="92" width="108" height="52" rx="7" />
-    <text class="bp-label" x="342" y="115">Cloud Run</text><text class="bp-sub" x="342" y="131">FastAPI · Docker</text>
+    <text class="bp-label" x="342" y="115">FastAPI app</text><text class="bp-sub bp-sub-tight" x="342" y="131">Docker · Cloud Run</text>
     <rect class="bp-managed" x="424" y="92" width="104" height="52" rx="7" /><text class="bp-label" x="476" y="122">Neon Postgres</text>
 
-    <!-- Build and deploy path: Repo → GitHub Actions → Cloud Run -->
+    <!-- Build and deploy path: Repo → GitHub Actions → FastAPI app (deployed to Cloud Run) -->
     <rect class="bp-mine" x="36" y="232" width="124" height="52" rx="7" />
     <text class="bp-label" x="98" y="255">Repo</text><text class="bp-sub" x="98" y="271">app + curriculum</text>
     <rect class="bp-managed" x="288" y="232" width="108" height="52" rx="7" /><text class="bp-label" x="342" y="262">GitHub Actions</text>
@@ -74,7 +75,7 @@
   <svg
     class="bp bp-narrow"
     role="img"
-    aria-label="Figure 1, how Upskill to AI runs. Request path: a visitor reaches a Cloudflare Worker on the custom domain, which forwards to Cloud Run, running the FastAPI app in Docker, which uses a Neon Postgres database. Build and deploy path: the repo, holding the app and the curriculum, is built and tested by GitHub Actions, which deploys to Cloud Run without stored keys. The Cloudflare Worker, Cloud Run and the repo are my code; Neon Postgres and GitHub Actions are managed services."
+    aria-label="Figure 1, how Upskill to AI runs. Request path: a visitor reaches a Cloudflare Worker on the custom domain, which forwards to the FastAPI app, running in Docker on Cloud Run, which uses a Neon Postgres database. Build and deploy path: the repo, holding the app and the curriculum, is built and tested by GitHub Actions, which deploys to Cloud Run without stored keys. The Cloudflare Worker, the FastAPI app and the repo are my code; Neon Postgres and GitHub Actions are managed services."
     viewBox="0 0 350 372"
   >
     <defs>
@@ -93,16 +94,16 @@
     <rect x="12" y="12" width="326" height="348" fill="url(#bp-n-grid)" />
     <text class="bp-title bp-title-sm" x="14" y="36">FIG. 01 — HOW UPSKILL TO AI RUNS</text>
 
-    <!-- Request path down the right: Visitor → Cloudflare Worker → Cloud Run → Neon Postgres.
+    <!-- Request path down the right: Visitor → Cloudflare Worker → FastAPI app → Neon Postgres.
          Columns are narrow (left 100, right 116) so the deploy note fits in the gap beside its arrow. -->
     <rect class="bp-plain" x="220" y="56" width="116" height="30" rx="6" /><text class="bp-label bp-label-sm" x="278" y="75">Visitor</text>
     <rect class="bp-mine" x="220" y="116" width="116" height="40" rx="6" />
     <text class="bp-label bp-label-sm" x="278" y="133">Cloudflare Worker</text><text class="bp-sub bp-sub-sm" x="278" y="147">custom domain</text>
     <rect class="bp-mine" x="220" y="186" width="116" height="40" rx="6" />
-    <text class="bp-label bp-label-sm" x="278" y="203">Cloud Run</text><text class="bp-sub bp-sub-sm" x="278" y="217">FastAPI · Docker</text>
+    <text class="bp-label bp-label-sm" x="278" y="203">FastAPI app</text><text class="bp-sub bp-sub-sm" x="278" y="217">Docker · Cloud Run</text>
     <rect class="bp-managed" x="220" y="256" width="116" height="30" rx="6" /><text class="bp-label bp-label-sm" x="278" y="275">Neon Postgres</text>
 
-    <!-- Build and deploy path on the left: Repo → GitHub Actions → Cloud Run -->
+    <!-- Build and deploy path on the left: Repo → GitHub Actions → FastAPI app (deployed to Cloud Run) -->
     <rect class="bp-mine" x="14" y="116" width="100" height="40" rx="6" />
     <text class="bp-label bp-label-sm" x="64" y="133">Repo</text><text class="bp-sub bp-sub-sm" x="64" y="147">app + curriculum</text>
     <rect class="bp-managed" x="14" y="186" width="100" height="40" rx="6" /><text class="bp-label bp-label-sm" x="64" y="210">GitHub Actions</text>
@@ -250,6 +251,12 @@
 
   .bp-sub-sm {
     font-size: 8.5px;
+  }
+
+  /* A long sub-label in a narrow box: same size as the others, letters set slightly closer so it
+     keeps the same breathing room from the box edge as the tightest label ("Cloudflare Worker"). */
+  .bp-sub-tight {
+    letter-spacing: -0.4px;
   }
 
   .bp-note {
