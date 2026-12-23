@@ -1,10 +1,11 @@
 // Checks every internal link in the built site (dist/): each href, src and srcset that points
-// inside the site must lead to a real file, and each #anchor must match an id on the target page.
+// inside the site must lead to a real file, each #anchor must match an id on the target page, and
+// page links must end with "/" (without it, Cloudflare redirects first).
 // External links (https://…, mailto:…) are skipped: other sites can be slow or block bots, which
 // would make CI fail for reasons unrelated to my code.
 //
 // Run after a build:  npm run build && npm run check:links
-// Exits with code 1 (fails CI) if any link is broken.
+// Exits with code 1 (fails CI) if any link is broken or missing its trailing slash.
 
 import { readdir, readFile, stat } from 'node:fs/promises';
 import path from 'node:path';
@@ -30,17 +31,20 @@ async function isFile(file) {
 }
 
 // Turns a link into the file in dist/ it should open, or null if there is none.
-// "/about/" → dist/about/index.html; "/about" → dist/about/index.html (Cloudflare adds the slash);
-// "/resume.pdf" → dist/resume.pdf; "" or "#main" → the page itself.
+// "/about/" → dist/about/index.html; "/resume.pdf" → dist/resume.pdf; "" or "#main" → the page itself.
+// "/about" (no trailing slash) also finds dist/about/index.html, but is flagged with `noSlash`:
+// Cloudflare answers it with a redirect to "/about/", an extra round trip on every click.
 async function findTarget(fromFile, linkPath) {
-  if (linkPath === '') return fromFile;
+  if (linkPath === '') return { file: fromFile };
   const base = linkPath.startsWith('/') ? DIST : path.dirname(fromFile);
   const target = path.join(base, decodeURI(linkPath));
-  const candidates = linkPath.endsWith('/') ? [path.join(target, 'index.html')] : [target, path.join(target, 'index.html')];
-  for (const candidate of candidates) {
-    if (await isFile(candidate)) return candidate;
+  if (linkPath.endsWith('/')) {
+    const index = path.join(target, 'index.html');
+    return (await isFile(index)) ? { file: index } : null;
   }
-  return null;
+  if (await isFile(target)) return { file: target };
+  const index = path.join(target, 'index.html');
+  return (await isFile(index)) ? { file: index, noSlash: true } : null;
 }
 
 // All link-like attribute values in a page: href="…", src="…", and each URL in srcset="…".
@@ -64,10 +68,13 @@ for (const page of pages) {
     checked++;
     const [beforeHash, fragment] = link.split('#');
     const linkPath = beforeHash.split('?')[0];
-    const target = await findTarget(file, linkPath);
+    const found = await findTarget(file, linkPath);
+    const target = found?.file;
 
     if (!target) {
       problems.push(`${page}: "${link}" → no such file in dist/`);
+    } else if (found.noSlash) {
+      problems.push(`${page}: "${link}" → add a trailing slash ("${linkPath}/"); without it Cloudflare redirects`);
     } else if (fragment && target.endsWith('.html')) {
       const ids = [...(await readPage(target)).matchAll(/\sid="([^"]+)"/g)].map((match) => match[1]);
       if (!ids.includes(decodeURIComponent(fragment))) {
@@ -78,7 +85,7 @@ for (const page of pages) {
 }
 
 if (problems.length > 0) {
-  console.error(`✗ ${problems.length} broken internal link(s):`);
+  console.error(`✗ ${problems.length} internal link problem(s):`);
   for (const problem of problems) console.error(`  ${problem}`);
   process.exitCode = 1;
 } else {

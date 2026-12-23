@@ -22,17 +22,18 @@ export const SOCIALS = [
   { label: 'LinkedIn', href: 'https://www.linkedin.com/in/ranbirsinghnarang' },
 ] as const;
 
-// The order here is the order of links in the site navigation.
+// The order here is the order of links in the site navigation. Page links end with "/": each page is
+// a folder (about/index.html), and a link without the slash costs a redirect on Cloudflare.
 // My name in the header already links home, so the menu has no separate "Home".
 // "Notes" (/blog) is added between About and Resume automatically once 2 or more posts are
 // published (see src/lib/posts.ts and Header.astro), so it never leads to an empty page.
 export const NAV = [
-  { label: 'About', href: '/about' },
+  { label: 'About', href: '/about/' },
   // Hidden until these sections are built.
-  // { label: 'Portfolio', href: '/portfolio' },
-  // { label: 'Blog', href: '/blog' },
-  { label: 'Resume', href: '/resume' },
-  { label: 'Contact', href: '/contact' },
+  // { label: 'Portfolio', href: '/portfolio/' },
+  // { label: 'Blog', href: '/blog/' },
+  { label: 'Resume', href: '/resume/' },
+  { label: 'Contact', href: '/contact/' },
 ] as const;
 
 // The month the home page's "Now" section was last updated (by me, monthly). The build prints a

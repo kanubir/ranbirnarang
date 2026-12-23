@@ -37,6 +37,12 @@
   Cross-Origin-Opener-Policy: same-origin
   X-Frame-Options: DENY
 
+# Astro's build files carry a hash of their contents in the name (e.g. BaseLayout.Bi7QfEAv.css), so a
+# changed file always gets a new name. Browsers can keep them for a year without asking again.
+# Everything else (pages, fonts, theme-init.js, images in public/) keeps the default: re-check each visit.
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
 /contact/
   ! Content-Security-Policy
   Content-Security-Policy: default-src 'self'; script-src 'self' https://challenges.cloudflare.com https://static.cloudflareinsights.com; frame-src https://challenges.cloudflare.com; connect-src 'self' https://formspree.io https://cloudflareinsights.com; img-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self' https://formspree.io; frame-ancestors 'none'; upgrade-insecure-requests

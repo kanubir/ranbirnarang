@@ -6,16 +6,19 @@ import ThemeToggle from './ThemeToggle.astro';
 
 // "Notes" (/blog) joins the menu between About and Resume once there are enough published posts.
 const navItems = (await hasNotes())
-  ? NAV.flatMap((item) => (item.href === '/about' ? [item, { label: 'Notes', href: '/blog' }] : [item]))
+  ? NAV.flatMap((item) => (item.href === '/about/' ? [item, { label: 'Notes', href: '/blog/' }] : [item]))
   : NAV;
 
-// The current page's path without a trailing slash ("/about/" → "/about"), so it compares cleanly with NAV.
-const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
+// Paths compared without their trailing slash ("/about/" → "/about"), so a link and the page match
+// however either is written.
+const withoutSlash = (path: string) => path.replace(/\/$/, '') || '/';
+const currentPath = withoutSlash(Astro.url.pathname);
 
-// A link is "current" on its own page and on pages under it (e.g. Blog stays active on /blog/my-post).
+// A link is "current" on its own page and on pages under it (e.g. Blog stays active on /blog/my-post/).
 function isCurrent(href: string) {
-  if (href === '/') return currentPath === '/';
-  return currentPath === href || currentPath.startsWith(`${href}/`);
+  const target = withoutSlash(href);
+  if (target === '/') return currentPath === '/';
+  return currentPath === target || currentPath.startsWith(`${target}/`);
 }
 ---
 

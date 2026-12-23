@@ -2,7 +2,7 @@
 // Contact page: a form that Formspree receives and emails to me. Cloudflare Turnstile checks that
 // the sender is human (loaded on first use); a small script submits in the background, then opens
 // my own thank-you page.
-// This is the only page on the site that loads JavaScript (a deliberate exception, see build plan 4.1).
+// This page's script is the site's largest (the theme toggle adds a small one to every page).
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { CONTACT, SOCIALS } from '../config';
 ---
@@ -103,7 +103,7 @@ import { CONTACT, SOCIALS } from '../config';
   // who just read this page never load it.
 
   type Turnstile = {
-    render: (container: HTMLElement, options: { sitekey: string; theme: 'auto' }) => void;
+    render: (container: HTMLElement, options: { sitekey: string; theme: 'light' | 'dark' }) => void;
     reset: () => void;
   };
   const getTurnstile = () => (window as Window & { turnstile?: Turnstile }).turnstile;
@@ -114,6 +114,11 @@ import { CONTACT, SOCIALS } from '../config';
   const widget = form?.querySelector<HTMLElement>('.turnstile');
 
   let turnstileRequested = false;
+  // Set when Cloudflare's script can't load (e.g. blocked by an extension): the check will never
+  // finish, so sending explains that instead of asking the visitor to wait.
+  let turnstileFailed = false;
+  const FAILED_MESSAGE =
+    "The spam check couldn't load (a browser extension may be blocking it). You can reach me on GitHub or LinkedIn instead.";
 
   // Downloads Cloudflare's script (first call only) and draws the human check into the form.
   function loadTurnstile() {
@@ -124,11 +129,13 @@ import { CONTACT, SOCIALS } from '../config';
     script.src = 'https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';
     script.async = true;
     script.addEventListener('load', () => {
-      getTurnstile()?.render(widget, { sitekey: widget.dataset.sitekey ?? '', theme: 'auto' });
+      // Match the site's theme (set by the toggle on <html>), which can differ from the device's.
+      const theme = document.documentElement.dataset.theme === 'dark' ? 'dark' : 'light';
+      getTurnstile()?.render(widget, { sitekey: widget.dataset.sitekey ?? '', theme });
     });
     script.addEventListener('error', () => {
-      status.textContent =
-        "The spam check couldn't load (a browser extension may be blocking it). You can reach me on GitHub or LinkedIn instead.";
+      turnstileFailed = true;
+      status.textContent = FAILED_MESSAGE;
     });
     document.head.append(script);
   }
@@ -142,6 +149,10 @@ import { CONTACT, SOCIALS } from '../config';
 
     // The check may still be running (e.g. the browser autofilled the form and it was sent at once).
     loadTurnstile();
+    if (turnstileFailed) {
+      status.textContent = FAILED_MESSAGE;
+      return;
+    }
     if (!new FormData(form).get('cf-turnstile-response')) {
       status.textContent = 'Please wait a moment for the human check to finish, then send again.';
       return;
@@ -157,7 +168,7 @@ import { CONTACT, SOCIALS } from '../config';
         headers: { Accept: 'application/json' }, // ask Formspree for a JSON reply instead of its page
       });
       if (response.ok) {
-        window.location.assign('/contact/thanks');
+        window.location.assign('/contact/thanks/');
         return;
       }
       status.textContent =
@@ -237,8 +248,9 @@ import { CONTACT, SOCIALS } from '../config';
     display: none;
   }
 
-  /* Same height as Turnstile's widget, reserved in advance so nothing jumps when it appears. */
+  /* Same height as Turnstile's widget (measured 74px, 2026-12-23), reserved in advance so nothing
+     jumps when it appears. */
   .turnstile {
-    min-height: 65px;
+    min-height: 74px;
   }
 </style>

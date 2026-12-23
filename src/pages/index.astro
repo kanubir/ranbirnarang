@@ -49,7 +49,7 @@ const UPSKILL_CODE = 'https://github.com/upskilltoai/upskill-to-ai';
           See what I'm building <span class="arrow" aria-hidden="true">↗</span>
           <span class="visually-hidden">(opens in a new tab)</span>
         </a>
-        <a class="button" href="/resume">Read my resume</a>
+        <a class="button" href="/resume/">Read my resume</a>
       </div>
     </div>
     <BlueprintSketch />
@@ -65,7 +65,7 @@ const UPSKILL_CODE = 'https://github.com/upskilltoai/upskill-to-ai';
         <li>Writing about the decisions behind it, and what broke along the way.</li>
         <li>
           Later on, I plan to take on a small number of cloud and AI consulting projects. If that
-          might be useful to you, you're welcome to <a href="/contact">say hello</a> early.
+          might be useful to you, you're welcome to <a href="/contact/">say hello</a> early.
         </li>
       </ul>
     </section>
@@ -103,7 +103,7 @@ const UPSKILL_CODE = 'https://github.com/upskilltoai/upskill-to-ai';
           <ul class="notes">
             {latestPosts.map((post) => (
               <li>
-                <a href={`/blog/${post.id}`}>{post.data.title}</a>
+                <a href={`/blog/${post.id}/`}>{post.data.title}</a>
                 <time class="muted-line" datetime={post.data.pubDate.toISOString().slice(0, 10)}>
                   {formatDate(post.data.pubDate)}
                 </time>
@@ -125,7 +125,7 @@ const UPSKILL_CODE = 'https://github.com/upskilltoai/upskill-to-ai';
         estate and banking software in Canada, India and the UAE.
       </p>
       <p class="text-links">
-        <a href="/about">More about me <span aria-hidden="true">→</span></a>
+        <a href="/about/">More about me <span aria-hidden="true">→</span></a>
       </p>
     </section>
 
@@ -134,7 +134,7 @@ const UPSKILL_CODE = 'https://github.com/upskilltoai/upskill-to-ai';
       <h2 id="hello-heading">Say hello</h2>
       <p>Hiring, building something similar, or just curious? I'd be glad to hear from you.</p>
       <p class="hello-action">
-        <a class="button button-primary" href="/contact">Get in touch <span class="arrow" aria-hidden="true">→</span></a>
+        <a class="button button-primary" href="/contact/">Get in touch <span class="arrow" aria-hidden="true">→</span></a>
       </p>
     </section>
   </div>
