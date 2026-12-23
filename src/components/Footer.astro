@@ -1,6 +1,6 @@
 ---
 // Site footer: copyright and social links from src/config.ts.
-import { SITE, SOCIALS } from '../config';
+import { SITE, SOCIALS, UPSKILL } from '../config';
 
 // Worked out when the site is built, so it updates with the first deploy of each new year.
 const year = new Date().getFullYear();
@@ -10,6 +10,15 @@ const year = new Date().getFullYear();
   <div class="inner">
     <p>© {year} {SITE.name}</p>
     <ul>
+      {/* My project first, then my profiles. All open in a new tab; rel="noopener" stops the new
+          page from controlling this one. */}
+      <li>
+        <a href={UPSKILL.href} target="_blank" rel="noopener">
+          {UPSKILL.label}
+          <span class="external-icon" aria-hidden="true">↗</span>
+          <span class="visually-hidden">(opens in a new tab)</span>
+        </a>
+      </li>
       {
         SOCIALS.map((social) => (
           <li>

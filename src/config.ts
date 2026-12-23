@@ -5,12 +5,17 @@ export const SITE = {
   name: 'Ranbir Singh Narang',
   title: 'Ranbir Singh Narang', // shown in the browser tab
   role: 'Software Engineering Lead',
+  // The home page's meta description; link previews (LinkedIn, Slack) show it under the title.
   description:
-    "I am Ranbir Singh Narang, a Software Engineering Lead, building with Cloud and AI.",
+    "Ranbir Singh Narang, technical lead in Toronto. I build systems that hold up and use AI where it fits, alongside engineering teams.",
   // The live address: canonical URLs, the sitemap, robots.txt and the share image all use it.
   url: 'https://ranbirnarang.com',
   locale: 'en-CA',
 } as const;
+
+// Upskill to AI: the free learning path I'm creating. Its own constant (not in SOCIALS), because
+// SOCIALS also feeds the About page's structured data as profiles of me, and this is a project.
+export const UPSKILL = { label: 'Upskill to AI', href: 'https://upskilltoai.ca' } as const;
 
 export const SOCIALS = [
   { label: 'GitHub', href: 'https://github.com/kanubir' },
@@ -18,8 +23,8 @@ export const SOCIALS = [
 ] as const;
 
 // The order here is the order of links in the site navigation.
+// My name in the header already links home, so the menu has no separate "Home".
 export const NAV = [
-  { label: 'Home', href: '/' },
   { label: 'About', href: '/about' },
   // Hidden until these sections are built.
   // { label: 'Portfolio', href: '/portfolio' },

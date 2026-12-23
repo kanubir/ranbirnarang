@@ -14,9 +14,15 @@ import { CONTACT, SOCIALS } from '../config';
   <article class="prose">
     <h1>Contact</h1>
     <p>
-      Have a project in mind, a question about cloud or AI, or just want to say hello? Send me a
-      message and I'll get back to you.
+      Whether it's a system that needs to hold up, a team that needs a technical lead, or a question
+      about where AI fits, I'm glad to hear about it.
     </p>
+    {/* What to expect: answers the questions that make people hesitate before writing. */}
+    <ul class="expect">
+      <li>Tell me about the system or the team, and what's hard right now.</li>
+      <li>A few lines is plenty; we can go into detail later.</li>
+      <li>I reply within two working days.</li>
+    </ul>
 
     <form class="contact-form" action={CONTACT.formEndpoint} method="POST">
       <p class="form-hint">All fields are required.</p>

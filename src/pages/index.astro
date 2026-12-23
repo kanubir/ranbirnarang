@@ -1,35 +1,30 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
-import TerminalCard from '../components/TerminalCard.astro';
+import BlueprintSketch from '../components/BlueprintSketch.astro';
 import Icon from '../components/Icon.astro';
-import { SITE } from '../config';
+import { SITE, UPSKILL } from '../config';
 
-// "What I do" cards. Icons come from the Icon component.
-const services = [
+// "Work with me, or learn with me": the paths a visitor can take. A third card (the blog) joins
+// when the first post is published; the grid fits two or three cards without changes.
+const paths = [
   {
-    title: 'Architect',
-    text: 'Distributed, event-driven systems that stay reliable under real traffic.',
+    title: 'Consulting',
+    text: 'Architecture reviews, technical leadership, and adopting AI where it makes sense, for teams running systems at scale.',
     icon: 'architect',
+    linkLabel: "Let's talk",
+    href: '/contact',
+    external: false,
   },
   {
-    title: 'Lead',
-    text: 'Guide engineering teams while staying close to the code and the decisions.',
-    icon: 'lead',
-  },
-  {
-    title: 'Build with AI',
-    text: 'RAG pipelines and AI agents built to solve real problems in everyday work.',
+    title: UPSKILL.label,
+    text: "A free path I'm creating to help engineers move into AI engineering, step by step.",
     icon: 'ai',
+    linkLabel: 'Visit upskilltoai.ca',
+    href: UPSKILL.href,
+    external: true,
   },
 ] as const;
 
-// Numbers strip.
-const facts = [
-  { value: '13', label: 'years building backend systems' },
-  { value: 'Millions', label: 'of customers on platforms I helped build' },
-  { value: '4', label: 'industries, from telecom to banking' },
-  { value: 'Toronto', label: 'Ontario, Canada' },
-];
 ---
 
 {/* No title on the home page, so the tab shows just the site title. */}
@@ -37,61 +32,56 @@ const facts = [
   {/* ---------- Hero ---------- */}
   <section class="hero" aria-labelledby="hero-heading">
     <div class="hero-text">
-      <p class="status"><span class="status-dot" aria-hidden="true"></span>Open to consulting conversations · Toronto</p>
+      <p class="status"><span class="status-dot" aria-hidden="true"></span>Open to consulting conversations</p>
+      {/* Two blocks: the greeting, then the sentence. Each balances its own lines (text-wrap:
+          balance), so the sentence never leaves one word alone; a <br> would stop that. */}
       <h1 id="hero-heading">
-        Hi, I'm Ranbir.<br />
-        <span class="soft">I build systems that scale.</span>
+        <span class="greeting">Hi, I'm Ranbir.</span>
+        <span class="soft">I build systems that hold up and use AI where it fits.</span>
       </h1>
       <p class="tagline">
-        Software engineering lead with 13 years designing{' '}
-        <mark>reliable distributed systems</mark>, now helping teams put <mark>cloud and AI</mark> to
-        practical use.
+        I work alongside engineering teams on the systems their business relies on. I've spent 13
+        years building backend systems, the last seven as a technical lead at IBM and Bell Canada.
+        Based in Toronto, and always glad to hear what you're building.
       </p>
       <div class="actions">
-        {/* Hidden until the Portfolio section is built. When restoring it,
-            make it the primary button again and set "Read my resume" back to class="button".
-        <a class="button button-primary" href="/portfolio">View my work</a> */}
-        <a class="button button-primary" href="/resume">Read my resume <span class="arrow" aria-hidden="true">→</span></a>
-        <a class="button" href="/contact">Get in touch</a>
+        <a class="button button-primary" href="/contact">Let's talk <span class="arrow" aria-hidden="true">→</span></a>
+        {/* Becomes "See my portfolio" (/portfolio) once the Portfolio section exists (Phase 7). */}
+        <a class="button" href="/resume">Read my resume</a>
       </div>
     </div>
-    <TerminalCard />
+    <BlueprintSketch />
   </section>
 
-  {/* ---------- What I do (full-width tinted band) ---------- */}
-  <section class="band full-bleed" aria-labelledby="services-heading">
+  {/* ---------- Where to start (full-width tinted band) ---------- */}
+  <section class="band full-bleed" aria-labelledby="paths-heading">
     <div class="band-inner">
-      <p class="eyebrow" aria-hidden="true">// what I do</p>
-      <h2 id="services-heading">Hands-on, from design to production</h2>
+      <p class="eyebrow" aria-hidden="true">// where to start</p>
+      <h2 id="paths-heading">Work with me, or learn with me</h2>
       <ul class="cards">
         {
-          services.map((service) => (
+          paths.map((path) => (
             <li class="card">
               <span class="icon">
-                <Icon name={service.icon} />
+                <Icon name={path.icon} />
               </span>
-              <h3>{service.title}</h3>
-              <p>{service.text}</p>
+              <h3>{path.title}</h3>
+              <p>{path.text}</p>
+              {path.external ? (
+                <a class="card-link" href={path.href} target="_blank" rel="noopener">
+                  {path.linkLabel} <span aria-hidden="true">↗</span>
+                  <span class="visually-hidden">(opens in a new tab)</span>
+                </a>
+              ) : (
+                <a class="card-link" href={path.href}>
+                  {path.linkLabel} <span aria-hidden="true">→</span>
+                </a>
+              )}
             </li>
           ))
         }
       </ul>
     </div>
-  </section>
-
-  {/* ---------- Numbers strip ---------- */}
-  <section class="facts" aria-labelledby="facts-heading">
-    <h2 id="facts-heading" class="visually-hidden">At a glance</h2>
-    <ul>
-      {
-        facts.map((fact) => (
-          <li>
-            <span class="fact-value">{fact.value}</span>
-            <span class="fact-label">{fact.label}</span>
-          </li>
-        ))
-      }
-    </ul>
   </section>
 
   {/* Featured projects: added in build plan step 7.2. */}
@@ -104,7 +94,7 @@ const facts = [
     <p class="closing-text">
       I'm happy to hear about it, whether it's architecture, a team, or where AI fits.
     </p>
-    <a class="button button-primary" href="/contact">Get in touch <span class="arrow" aria-hidden="true">→</span></a>
+    <a class="button button-primary" href="/contact">Let's talk <span class="arrow" aria-hidden="true">→</span></a>
   </section>
 </BaseLayout>
 
@@ -150,7 +140,7 @@ const facts = [
   /* Two columns on wide screens; stacked on phones. */
   @media (min-width: 56rem) {
     .hero {
-      grid-template-columns: 1.25fr 1fr;
+      grid-template-columns: 1.1fr 1fr;
       gap: var(--space-7);
     }
   }
@@ -185,12 +175,20 @@ const facts = [
 
   h1 {
     margin-top: var(--space-4);
-    font-size: clamp(2.5rem, 1.6rem + 3.6vw, 4rem);
+    text-wrap: balance;
+    /* About 31px on a phone up to 52px on wide screens: the sentence is longer than the old
+       two-line headline, so its cap is lower than the old 64px. */
+    font-size: clamp(1.875rem, 1.3rem + 2.6vw, 3.25rem);
     line-height: 1.04;
     letter-spacing: -0.035em;
   }
 
   /* Second line: softer color. Large text, so 3:1 contrast is enough (it's 3.5:1 / 4.2:1). */
+  .greeting,
+  .soft {
+    display: block;
+  }
+
   .soft {
     color: var(--color-text-faint);
   }
@@ -203,15 +201,6 @@ const facts = [
     line-height: 1.5;
   }
 
-  /* Highlighter-pen effect: a soft amber band behind the lower part of the words. */
-  mark {
-    padding-inline: 2px;
-    background: linear-gradient(transparent 58%, var(--color-warm-soft) 58%);
-    color: var(--color-text);
-    box-decoration-break: clone;
-    -webkit-box-decoration-break: clone;
-  }
-
   .actions {
     display: flex;
     flex-wrap: wrap;
@@ -219,7 +208,7 @@ const facts = [
     margin-top: var(--space-5);
   }
 
-  /* ---------- What I do ---------- */
+  /* ---------- Where to start ---------- */
   .band {
     padding-block: var(--space-7);
     background: var(--color-bg-2);
@@ -251,13 +240,17 @@ const facts = [
     list-style: none;
   }
 
+  /* As many columns as fit, each at least 18rem: two cards side by side now, three later. */
   @media (min-width: 48rem) {
     .cards {
-      grid-template-columns: repeat(3, 1fr);
+      grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
     }
   }
 
+  /* Flex column, so each card's link sits at the bottom even when the texts differ in length. */
   .card {
+    display: flex;
+    flex-direction: column;
     padding: var(--space-4);
     background: var(--color-surface);
     border: 1px solid var(--color-border);
@@ -285,53 +278,15 @@ const facts = [
     font-size: 0.95rem;
   }
 
-  /* ---------- Numbers strip ---------- */
-  .facts ul {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: var(--space-5) 0;
-    padding: var(--space-7) 0;
-    border-bottom: 1px solid var(--color-border);
-    list-style: none;
+  .card-link {
+    margin-top: auto;
+    padding-top: var(--space-3);
+    font-weight: 600;
+    text-decoration: none;
   }
 
-  @media (min-width: 48rem) {
-    .facts ul {
-      grid-template-columns: repeat(4, 1fr);
-    }
-
-    .facts li + li {
-      border-left: 1px solid var(--color-border);
-    }
-  }
-
-  .facts li {
-    padding-inline: var(--space-4);
-  }
-
-  .facts li:first-child,
-  .facts li:nth-child(3) {
-    padding-left: 0;
-  }
-
-  @media (min-width: 48rem) {
-    .facts li:nth-child(3) {
-      padding-left: var(--space-4);
-    }
-  }
-
-  .fact-value {
-    display: block;
-    font-family: var(--font-display);
-    font-size: 2.1rem;
-    font-weight: 700;
-    letter-spacing: -0.03em;
-  }
-
-  .fact-label {
-    display: block;
-    color: var(--color-text-muted);
-    font-size: var(--text-sm);
+  .card-link:hover {
+    text-decoration: underline;
   }
 
   /* ---------- Closing ---------- */

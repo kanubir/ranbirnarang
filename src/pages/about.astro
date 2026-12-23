@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { SITE, SOCIALS } from '../config';
+import { SITE, SOCIALS, UPSKILL } from '../config';
 // Placeholder until the real photo (metadata stripped) replaces this file.
 import portrait from '../assets/profile-placeholder.png';
 
@@ -64,7 +64,7 @@ const person = {
         new page from controlling this one. The space before the link stays on the same line: Astro
         drops whitespace that is only a line break before a tag. */}
     <p>
-      I'm also creating <a href="https://upskilltoai.ca" target="_blank" rel="noopener">Upskill to AI<span class="visually-hidden"> (opens in a new tab)</span></a>,
+      I'm also creating <a href={UPSKILL.href} target="_blank" rel="noopener">{UPSKILL.label}<span class="visually-hidden"> (opens in a new tab)</span></a>,
       a free path that helps other engineers make the same move. And I'm open to consulting
       conversations with teams who want help with their systems, or with where AI fits.
     </p>

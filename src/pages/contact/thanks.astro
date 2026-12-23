@@ -1,6 +1,7 @@
 ---
 // Shown after the contact form is sent successfully (the form's script opens this page).
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { UPSKILL } from '../../config';
 ---
 
 <BaseLayout title="Message sent" description="Thanks for getting in touch with Ranbir Singh Narang.">
@@ -9,7 +10,14 @@ import BaseLayout from '../../layouts/BaseLayout.astro';
 
   <article class="prose">
     <h1>Thanks for your message</h1>
-    <p>It's on its way to me, and I'll get back to you soon.</p>
+    <p>It's on its way to me, and I'll reply within two working days.</p>
+    {/* A next step while they wait (redesign principle: no dead ends). The external link opens in a
+        new tab like the footer's; spaces before links stay on the same line (Astro drops a
+        line-break-only space before a tag). */}
+    <p>
+      While you wait, you can <a href="/about">read more about me</a>, or look at <a href={UPSKILL.href} target="_blank" rel="noopener">{UPSKILL.label}<span class="visually-hidden"> (opens in a new tab)</span></a>,
+      the free path I'm creating for engineers moving into AI.
+    </p>
     <p><a href="/">Back to the home page</a></p>
   </article>
 </BaseLayout>

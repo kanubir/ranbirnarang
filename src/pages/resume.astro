@@ -107,6 +107,12 @@ import { formatYearMonth } from '../lib/format';
         }
       </dl>
     </section>
+
+    {/* A next step at the end of the page (redesign principle: no dead ends). Hidden in print,
+        like the Download button, because the PDF is printed from this page. */}
+    <p class="next-step">
+      <a class="button button-primary" href="/contact">Let's talk <span aria-hidden="true">→</span></a>
+    </p>
   </article>
 </BaseLayout>
 
@@ -191,6 +197,11 @@ import { formatYearMonth } from '../lib/format';
     color: var(--color-text-muted);
   }
 
+  /* Space above the closing button, so it reads as the page's next step. */
+  .next-step {
+    margin-top: var(--space-6);
+  }
+
   .resume-actions {
     margin-top: var(--space-4);
   }
@@ -201,7 +212,8 @@ import { formatYearMonth } from '../lib/format';
       max-width: none;
     }
 
-    .resume-actions {
+    .resume-actions,
+    .next-step {
       display: none;
     }
 

@@ -297,6 +297,15 @@ hr {
   border: 0;
 }
 
+/* Page transitions: a soft crossfade between pages, done by the browser (cross-document view
+   transitions: CSS only, no JavaScript). Browsers without support just load the next page as
+   before. Only for people who haven't asked their OS for less motion. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+}
+
 /* Respect people who ask their OS for less motion. */
 @media (prefers-reduced-motion: reduce) {
   *,
