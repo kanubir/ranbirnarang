@@ -4,9 +4,13 @@ import { SITE, SOCIALS, UPSKILL } from '../config';
 
 // Worked out when the site is built, so it updates with the first deploy of each new year.
 const year = new Date().getFullYear();
+
+// The About page has its own "Outside work" paragraph, so the footer line is left out there.
+const isAbout = Astro.url.pathname.replace(/\/$/, '') === '/about';
 ---
 
 <footer class="site-footer">
+  {!isAbout && <p class="outside">Outside work: long-term value investor, traveller, and usually on a tennis court.</p>}
   <div class="inner">
     <p>© {year} {SITE.name}</p>
     <ul>
@@ -39,6 +43,14 @@ const year = new Date().getFullYear();
   .site-footer {
     border-top: 1px solid var(--color-border);
     color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  /* One quiet line above the copyright row, aligned with it. */
+  .outside {
+    max-width: var(--page-width);
+    margin-inline: auto;
+    padding: var(--space-4) var(--space-3) 0;
     font-size: var(--text-sm);
   }
 

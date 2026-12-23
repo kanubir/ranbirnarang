@@ -1,30 +1,25 @@
 ---
+// Home page: an engineer's notebook. A hero with the blueprint figure, then plain sections in one
+// column: Now, Upskill to AI, Notes (once there are posts), Earlier work, Say hello.
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BlueprintSketch from '../components/BlueprintSketch.astro';
-import Icon from '../components/Icon.astro';
-import { SITE, UPSKILL } from '../config';
+import { SITE, UPSKILL, NOW_UPDATED } from '../config';
+import { getPublishedPosts, NOTES_MIN_POSTS } from '../lib/posts';
+import { formatDate, formatMonthYear } from '../lib/format';
 
-// "Work with me, or learn with me": the paths a visitor can take. A third card (the blog) joins
-// when the first post is published; the grid fits two or three cards without changes.
-const paths = [
-  {
-    title: 'Consulting',
-    text: 'Architecture reviews, technical leadership, and adopting AI where it makes sense, for teams running systems at scale.',
-    icon: 'architect',
-    linkLabel: "Let's talk",
-    href: '/contact',
-    external: false,
-  },
-  {
-    title: UPSKILL.label,
-    text: "A free path I'm creating to help engineers move into AI engineering, step by step.",
-    icon: 'ai',
-    linkLabel: 'Visit upskilltoai.ca',
-    href: UPSKILL.href,
-    external: true,
-  },
-] as const;
+// Notes: the 3 newest published posts, shown only from NOTES_MIN_POSTS posts on.
+const posts = await getPublishedPosts();
+const latestPosts = posts.length >= NOTES_MIN_POSTS ? posts.slice(0, 3) : [];
 
+// The "Now" section is updated by hand each month. Warn during the build when it's getting old.
+const nowAgeDays = Math.floor((Date.now() - new Date(`${NOW_UPDATED}T00:00:00Z`).valueOf()) / 86_400_000);
+if (nowAgeDays > 45) {
+  console.warn(
+    `[home] The "Now" section was last updated ${nowAgeDays} days ago (NOW_UPDATED in src/config.ts).`,
+  );
+}
+
+const UPSKILL_CODE = 'https://github.com/upskilltoai/upskill-to-ai';
 ---
 
 {/* No title on the home page, so the tab shows just the site title. */}
@@ -32,112 +27,129 @@ const paths = [
   {/* ---------- Hero ---------- */}
   <section class="hero" aria-labelledby="hero-heading">
     <div class="hero-text">
-      <p class="status"><span class="status-dot" aria-hidden="true"></span>Open to consulting conversations</p>
+      {/* External links open in a new tab, like the footer's; rel="noopener" stops the new page
+          from controlling this one. */}
+      <a class="pill" href={UPSKILL.href} target="_blank" rel="noopener">
+        Now building: {UPSKILL.label} <span aria-hidden="true">↗</span>
+        <span class="visually-hidden">(opens in a new tab)</span>
+      </a>
       {/* Two blocks: the greeting, then the sentence. Each balances its own lines (text-wrap:
           balance), so the sentence never leaves one word alone; a <br> would stop that. */}
       <h1 id="hero-heading">
         <span class="greeting">Hi, I'm Ranbir.</span>
-        <span class="soft">I build systems that hold up and use AI where it fits.</span>
+        <span class="soft">I've spent 13 years building backend systems. Now I'm learning AI engineering the same way: by building.</span>
       </h1>
       <p class="tagline">
-        I work alongside engineering teams on the systems their business relies on. I've spent 13
-        years building backend systems, the last seven as a technical lead at IBM and Bell Canada.
-        Based in Toronto, and always glad to hear what you're building.
+        The last seven years as a technical lead at IBM and Bell Canada. These days I'm building
+        Upskill to AI, a free path for engineers moving into AI, and writing down what I learn.
+        Based in Toronto.
       </p>
       <div class="actions">
-        <a class="button button-primary" href="/contact">Let's talk <span class="arrow" aria-hidden="true">→</span></a>
-        {/* Becomes "See my portfolio" (/portfolio) once the Portfolio section exists (Phase 7). */}
+        <a class="button button-primary" href={UPSKILL.href} target="_blank" rel="noopener">
+          See what I'm building <span class="arrow" aria-hidden="true">↗</span>
+          <span class="visually-hidden">(opens in a new tab)</span>
+        </a>
         <a class="button" href="/resume">Read my resume</a>
       </div>
     </div>
     <BlueprintSketch />
   </section>
 
-  {/* ---------- Where to start (full-width tinted band) ---------- */}
-  <section class="band full-bleed" aria-labelledby="paths-heading">
-    <div class="band-inner">
-      <p class="eyebrow" aria-hidden="true">// where to start</p>
-      <h2 id="paths-heading">Work with me, or learn with me</h2>
-      <ul class="cards">
-        {
-          paths.map((path) => (
-            <li class="card">
-              <span class="icon">
-                <Icon name={path.icon} />
-              </span>
-              <h3>{path.title}</h3>
-              <p>{path.text}</p>
-              {path.external ? (
-                <a class="card-link" href={path.href} target="_blank" rel="noopener">
-                  {path.linkLabel} <span aria-hidden="true">↗</span>
-                  <span class="visually-hidden">(opens in a new tab)</span>
-                </a>
-              ) : (
-                <a class="card-link" href={path.href}>
-                  {path.linkLabel} <span aria-hidden="true">→</span>
-                </a>
-              )}
-            </li>
-          ))
-        }
+  <div class="notebook">
+    {/* ---------- Now ---------- */}
+    <section class="section" aria-labelledby="now-heading">
+      <h2 id="now-heading">Now</h2>
+      <p class="muted-line">Updated {formatMonthYear(NOW_UPDATED)}</p>
+      <ul>
+        <li>Building sign-in for Upskill to AI.</li>
+        <li>Writing about the decisions behind it, and what broke along the way.</li>
+        <li>
+          Later on, I plan to take on a small number of cloud and AI consulting projects. If that
+          might be useful to you, you're welcome to <a href="/contact">say hello</a> early.
+        </li>
       </ul>
-    </div>
-  </section>
+    </section>
 
-  {/* Featured projects: added in build plan step 7.2. */}
-  {/* Latest posts: added in build plan step 6.5. */}
+    {/* ---------- Upskill to AI ---------- */}
+    <section class="section" aria-labelledby="upskill-heading">
+      <h2 id="upskill-heading">Upskill to AI</h2>
+      <p>
+        A free path that takes software engineers into AI engineering. Each skill is proven with real
+        work, checked automatically.
+      </p>
+      {/* One fact per line (see .fact below). */}
+      <p class="facts">
+        <span class="fact">Live since December 2026</span>
+        <span class="fact">Phase 1: 8 topics, 49 steps, about 25 hours</span>
+        <span class="fact">Free to use</span>
+      </p>
+      <p class="text-links">
+        <a href={UPSKILL.href} target="_blank" rel="noopener">
+          Visit upskilltoai.ca <span aria-hidden="true">↗</span>
+          <span class="visually-hidden">(opens in a new tab)</span>
+        </a>
+        <a href={UPSKILL_CODE} target="_blank" rel="noopener">
+          See the code <span aria-hidden="true">↗</span>
+          <span class="visually-hidden">(opens in a new tab)</span>
+        </a>
+      </p>
+    </section>
 
-  {/* ---------- Closing call to action ---------- */}
-  <section class="closing" aria-labelledby="closing-heading">
-    <p class="eyebrow" aria-hidden="true">// let's talk</p>
-    <h2 id="closing-heading">Have a system to build or untangle?</h2>
-    <p class="closing-text">
-      I'm happy to hear about it, whether it's architecture, a team, or where AI fits.
-    </p>
-    <a class="button button-primary" href="/contact">Let's talk <span class="arrow" aria-hidden="true">→</span></a>
-  </section>
+    {/* ---------- Notes (only once there are enough published posts) ---------- */}
+    {
+      latestPosts.length > 0 && (
+        <section class="section" aria-labelledby="notes-heading">
+          <h2 id="notes-heading">Notes</h2>
+          <ul class="notes">
+            {latestPosts.map((post) => (
+              <li>
+                <a href={`/blog/${post.id}`}>{post.data.title}</a>
+                <time class="muted-line" datetime={post.data.pubDate.toISOString().slice(0, 10)}>
+                  {formatDate(post.data.pubDate)}
+                </time>
+              </li>
+            ))}
+          </ul>
+        </section>
+      )
+    }
+
+    {/* ---------- Earlier work ---------- */}
+    <section class="section" aria-labelledby="earlier-heading">
+      <h2 id="earlier-heading">Earlier work</h2>
+      <p>
+        Most of my career has been backend work at telecom scale. For seven years, first through IBM
+        and then directly with Bell Canada, I worked on the systems behind Bell's mobility and home
+        services, and led a team of developers. Along the way I moved older services onto Kafka, made
+        slow APIs fast, and built my first AI assistants. Before telecom, I worked on logistics, real
+        estate and banking software in Canada, India and the UAE.
+      </p>
+      <p class="text-links">
+        <a href="/about">More about me <span aria-hidden="true">→</span></a>
+      </p>
+    </section>
+
+    {/* ---------- Say hello ---------- */}
+    <section class="section" aria-labelledby="hello-heading">
+      <h2 id="hello-heading">Say hello</h2>
+      <p>Hiring, building something similar, or just curious? I'd be glad to hear from you.</p>
+      <p class="hello-action">
+        <a class="button button-primary" href="/contact">Get in touch <span class="arrow" aria-hidden="true">→</span></a>
+      </p>
+    </section>
+  </div>
 </BaseLayout>
 
 <style>
   /* ---------- Hero ---------- */
   .hero {
-    position: relative;
-    isolation: isolate; /* keeps the grid and glow (z-index: -1) behind the hero, not behind the page */
     display: grid;
     gap: var(--space-6);
     align-items: center;
     padding-block: var(--space-4) var(--space-7);
   }
 
-  /* Blueprint grid behind the hero, fading out toward the edges. */
-  .hero::before {
-    content: '';
-    position: absolute;
-    inset: -4rem -50vw 0;
-    z-index: -1;
-    background-image:
-      linear-gradient(var(--color-grid) 1px, transparent 1px),
-      linear-gradient(90deg, var(--color-grid) 1px, transparent 1px);
-    background-size: 32px 32px;
-    mask-image: radial-gradient(ellipse 45% 70% at 50% 40%, #000 30%, transparent 75%);
-  }
-
-  /* Soft teal + amber glow on the right. */
-  .hero::after {
-    content: '';
-    position: absolute;
-    top: -3rem;
-    right: -8rem;
-    width: 38rem;
-    height: 26rem;
-    z-index: -1;
-    background:
-      radial-gradient(circle at 30% 40%, color-mix(in srgb, var(--color-accent) 18%, transparent), transparent 60%),
-      radial-gradient(circle at 70% 70%, color-mix(in srgb, var(--color-warm) 20%, transparent), transparent 60%);
-    filter: blur(30px);
-  }
-
-  /* Two columns on wide screens; stacked on phones. */
+  /* Two columns on wide screens (text | figure); stacked on phones. */
   @media (min-width: 56rem) {
     .hero {
       grid-template-columns: 1.1fr 1fr;
@@ -145,52 +157,46 @@ const paths = [
     }
   }
 
-  .status {
+  /* "Now building" link, shaped like a pill. */
+  .pill {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-2);
-    padding: var(--space-1) var(--space-3) var(--space-1) var(--space-2);
+    gap: var(--space-1);
+    padding: var(--space-1) var(--space-3);
     border: 1px solid var(--color-border);
     border-radius: 999px;
     background: var(--color-surface);
     color: var(--color-text-muted);
     font-size: var(--text-sm);
+    text-decoration: none;
   }
 
-  /* A small green "online" dot with a gentle pulse (switched off under reduced motion). */
-  .status-dot {
-    width: 8px;
-    height: 8px;
-    border-radius: 50%;
-    background: #22a06b;
-    box-shadow: 0 0 0 4px rgb(34 160 107 / 0.18);
-    animation: pulse 2.4s ease-in-out infinite;
-  }
-
-  @keyframes pulse {
-    50% {
-      box-shadow: 0 0 0 7px rgb(34 160 107 / 0.05);
-    }
+  .pill:hover {
+    border-color: var(--color-accent);
+    color: var(--color-text);
   }
 
   h1 {
     margin-top: var(--space-4);
     text-wrap: balance;
-    /* About 31px on a phone up to 52px on wide screens: the sentence is longer than the old
-       two-line headline, so its cap is lower than the old 64px. */
-    font-size: clamp(1.875rem, 1.3rem + 2.6vw, 3.25rem);
+    font-size: clamp(1.75rem, 1.2rem + 2vw, 2.6rem);
     line-height: 1.04;
     letter-spacing: -0.035em;
   }
 
-  /* Second line: softer color. Large text, so 3:1 contrast is enough (it's 3.5:1 / 4.2:1). */
   .greeting,
   .soft {
     display: block;
   }
 
+  /* Second line: a smaller, softer subtitle. Still WCAG "large text" at its smallest (21.6px at
+     the h1's weight 700, over the 18.66px bold threshold), so 3:1 contrast is enough; it has 4.7:1 / 5.2:1. */
   .soft {
+    margin-top: 0.3em;
     color: var(--color-text-faint);
+    font-size: clamp(1.35rem, 1.05rem + 1.3vw, 2rem);
+    line-height: 1.2;
+    letter-spacing: -0.025em;
   }
 
   .tagline {
@@ -208,100 +214,87 @@ const paths = [
     margin-top: var(--space-5);
   }
 
-  /* ---------- Where to start ---------- */
-  .band {
-    padding-block: var(--space-7);
-    background: var(--color-bg-2);
-    border-block: 1px solid var(--color-border);
+  /* ---------- The notebook: one left-aligned column below the hero ---------- */
+  .notebook {
+    max-width: var(--content-width);
   }
 
-  .band-inner {
-    max-width: var(--page-width);
-    margin-inline: auto;
-    padding-inline: var(--space-3);
+  .section {
+    padding-block: var(--space-6);
+    border-top: 1px solid var(--color-border);
   }
 
-  .eyebrow {
-    color: var(--color-accent);
+  h2 {
+    font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.1rem);
+  }
+
+  .section > * + * {
+    margin-top: var(--space-3);
+  }
+
+  .section ul {
+    padding-left: 1.25em;
+  }
+
+  .section li + li {
+    margin-top: var(--space-2);
+  }
+
+  .muted-line {
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+  }
+
+  /* h2 and the "Updated" line sit close together. */
+  .section h2 + .muted-line {
+    margin-top: var(--space-1);
+  }
+
+  .facts {
+    color: var(--color-text-muted);
     font-family: var(--font-mono);
     font-size: var(--text-sm);
   }
 
-  h2 {
+  /* One fact per line at every width. The longest fact is wider than the column on phones under
+     about 400px, so there it wraps at a space; the wrapped part is indented so it reads as the
+     same fact. */
+  .fact {
+    display: block;
+    padding-left: 2ch;
+    text-indent: -2ch;
+  }
+
+  .fact + .fact {
     margin-top: var(--space-1);
-    font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.1rem);
   }
 
-  .cards {
-    display: grid;
-    gap: var(--space-4);
-    margin-top: var(--space-5);
-    padding: 0;
-    list-style: none;
-  }
-
-  /* As many columns as fit, each at least 18rem: two cards side by side now, three later. */
-  @media (min-width: 48rem) {
-    .cards {
-      grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
-    }
-  }
-
-  /* Flex column, so each card's link sits at the bottom even when the texts differ in length. */
-  .card {
+  .text-links {
     display: flex;
-    flex-direction: column;
-    padding: var(--space-4);
-    background: var(--color-surface);
-    border: 1px solid var(--color-border);
-    border-radius: 16px;
+    flex-wrap: wrap;
+    gap: var(--space-2) var(--space-5);
   }
 
-  .icon {
-    display: grid;
-    place-items: center;
-    width: 42px;
-    height: 42px;
-    margin-bottom: var(--space-3);
-    border-radius: 12px;
-    background: var(--color-accent-soft);
+  .text-links a {
     color: var(--color-accent);
-  }
-
-  .card h3 {
-    font-size: 1.2rem;
-  }
-
-  .card p {
-    margin-top: var(--space-1);
-    color: var(--color-text-muted);
-    font-size: 0.95rem;
-  }
-
-  .card-link {
-    margin-top: auto;
-    padding-top: var(--space-3);
-    font-weight: 600;
     text-decoration: none;
   }
 
-  .card-link:hover {
+  .text-links a:hover {
     text-decoration: underline;
   }
 
-  /* ---------- Closing ---------- */
-  .closing {
-    padding-block: var(--space-7);
-    text-align: center;
+  /* Notes: title, then its date underneath. */
+  .section .notes {
+    padding-left: 0;
+    list-style: none;
   }
 
-  .closing h2 {
-    font-size: clamp(1.8rem, 1.2rem + 2.4vw, 2.5rem);
+  .notes time {
+    display: block;
   }
 
-  .closing-text {
-    max-width: 36rem;
-    margin: var(--space-2) auto var(--space-5);
-    color: var(--color-text-muted);
+  .hello-action {
+    margin-top: var(--space-4);
   }
 </style>

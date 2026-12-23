@@ -12,3 +12,17 @@ export function formatYearMonth(value: string): string {
     timeZone: 'UTC',
   }).format(new Date(Date.UTC(year, month - 1)));
 }
+
+/** Turns a date into '23 December 2026' style text (in the site's locale), for post dates. */
+export function formatDate(date: Date): string {
+  return new Intl.DateTimeFormat(SITE.locale, { dateStyle: 'long', timeZone: 'UTC' }).format(date);
+}
+
+/** Turns '2026-12-23' into 'December 2026' (in the site's locale), for "Updated …" lines. */
+export function formatMonthYear(value: string): string {
+  const [year = 0, month = 1] = value.split('-').map(Number);
+  return new Intl.DateTimeFormat(SITE.locale, { month: 'long', year: 'numeric', timeZone: 'UTC' }).format(
+    new Date(Date.UTC(year, month - 1)),
+  );
+}
+

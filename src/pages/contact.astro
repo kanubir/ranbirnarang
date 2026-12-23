@@ -9,17 +9,21 @@ import { CONTACT, SOCIALS } from '../config';
 
 <BaseLayout
   title="Contact"
-  description="Get in touch with Ranbir Singh Narang about cloud, AI, or backend engineering."
+  description="Get in touch with Ranbir Singh Narang about AI engineering, backend systems, or Upskill to AI."
 >
   <article class="prose">
     <h1>Contact</h1>
     <p>
-      Whether it's a system that needs to hold up, a team that needs a technical lead, or a question
-      about where AI fits, I'm glad to hear about it.
+      Whether you're hiring, building something similar, or have a question about Upskill to AI, I'm
+      glad to hear from you.
+    </p>
+    <p>
+      Later on, I plan to take on a small number of cloud and AI consulting projects. If that might be
+      useful to you, you're welcome to say hello early.
     </p>
     {/* What to expect: answers the questions that make people hesitate before writing. */}
     <ul class="expect">
-      <li>Tell me about the system or the team, and what's hard right now.</li>
+      <li>Tell me a little about what you're working on, or what you'd like to ask.</li>
       <li>A few lines is plenty; we can go into detail later.</li>
       <li>I reply within two working days.</li>
     </ul>
@@ -204,10 +208,11 @@ import { CONTACT, SOCIALS } from '../config';
     transition: border-color 150ms ease;
   }
 
-  /* The field being typed in gets a teal border (plus the site-wide focus ring for keyboard users). */
+  /* The field being typed in gets an ink border (plus the site-wide vermilion focus ring for
+     keyboard users). */
   input:focus,
   textarea:focus {
-    border-color: var(--color-accent);
+    border-color: var(--color-text);
   }
 
   textarea {

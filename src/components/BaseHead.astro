@@ -31,7 +31,7 @@ const isDefaultImage = image === '/og-default.png';
 <link rel="canonical" href={canonicalURL} />
 {/* Points crawlers to the list of every page (made by @astrojs/sitemap at build time). */}
 <link rel="sitemap" href="/sitemap-index.xml" />
-{/* Favicon: my "R" in white on the brand teal, the same in light and dark mode.
+{/* Favicon: my "R" in white on the vermilion accent, the same in light and dark mode.
     favicon.ico holds 16, 32 and 48 px versions; iPhones use apple-touch-icon.png (180×180)
     when the site is added to a home screen. */}
 <link rel="icon" href="/favicon.ico" />
@@ -42,8 +42,8 @@ const isDefaultImage = image === '/og-default.png';
 <link rel="preload" href="/fonts/manrope.woff2" as="font" type="font/woff2" crossorigin />
 
 {/* Browser UI color (e.g. mobile address bar); matches --color-bg in global.css. */}
-<meta name="theme-color" content="#faf8f4" media="(prefers-color-scheme: light)" />
-<meta name="theme-color" content="#12110f" media="(prefers-color-scheme: dark)" />
+<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+<meta name="theme-color" content="#0e0e0e" media="(prefers-color-scheme: dark)" />
 
 {/* Open Graph: how links to this page look when shared (LinkedIn, Slack, WhatsApp, …). */}
 <meta property="og:type" content={type} />
@@ -58,7 +58,7 @@ const isDefaultImage = image === '/og-default.png';
       {/* Size lets apps lay out the card before the image downloads; alt describes it for screen readers. */}
       <meta property="og:image:width" content="1200" />
       <meta property="og:image:height" content="630" />
-      <meta property="og:image:alt" content={`${SITE.name}: I build systems that hold up and use AI where it fits. Beside it, a blueprint-style architecture sketch.`} />
+      <meta property="og:image:alt" content={`${SITE.name}: Hi, I'm Ranbir. I've spent 13 years building backend systems. Now I'm learning AI engineering the same way: by building. Beside it, a blueprint of how Upskill to AI runs.`} />
     </>
   )
 }

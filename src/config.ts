@@ -4,10 +4,10 @@
 export const SITE = {
   name: 'Ranbir Singh Narang',
   title: 'Ranbir Singh Narang', // shown in the browser tab
-  role: 'Software Engineering Lead',
+  role: 'Technical Lead',
   // The home page's meta description; link previews (LinkedIn, Slack) show it under the title.
   description:
-    "Ranbir Singh Narang, technical lead in Toronto. I build systems that hold up and use AI where it fits, alongside engineering teams.",
+    'Ranbir Singh Narang, technical lead in Toronto with 13 years in backend systems, now learning AI engineering by building. Creator of Upskill to AI.',
   // The live address: canonical URLs, the sitemap, robots.txt and the share image all use it.
   url: 'https://ranbirnarang.com',
   locale: 'en-CA',
@@ -24,6 +24,8 @@ export const SOCIALS = [
 
 // The order here is the order of links in the site navigation.
 // My name in the header already links home, so the menu has no separate "Home".
+// "Notes" (/blog) is added between About and Resume automatically once 2 or more posts are
+// published (see src/lib/posts.ts and Header.astro), so it never leads to an empty page.
 export const NAV = [
   { label: 'About', href: '/about' },
   // Hidden until these sections are built.
@@ -32,6 +34,10 @@ export const NAV = [
   { label: 'Resume', href: '/resume' },
   { label: 'Contact', href: '/contact' },
 ] as const;
+
+// The month the home page's "Now" section was last updated (by me, monthly). The build prints a
+// warning when this date is more than 45 days old, so the section doesn't go stale unnoticed.
+export const NOW_UPDATED = '2026-12-23';
 
 // Contact form: Formspree receives submissions and emails them to me. The endpoint is public by
 // design (it has to be in the page's HTML), so it's not a secret.

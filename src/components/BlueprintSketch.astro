@@ -1,167 +1,144 @@
 ---
-// The home page's signature: a blueprint-style architecture sketch of "an orders platform with an
-// AI assistant". It must stay architecturally correct (see CLAUDE.md), in one visual grammar:
-//   solid = a request, drawn from caller to callee  ·  dashed = an event, drawn in the message's direction
-//   box colour = its layer: teal = the core platform, amber = the AI layer, dashed grey = external
-//   line colour = the CALLER's layer (so the AI assistant's tool call to Orders is amber)
-// The design it shows: services own their data; OrderPlaced leaves through a transactional outbox
-// (no dual write); Billing and Inventory (reserves stock) subscribe; RAG over documentation for knowledge, and a tool
-// call to Orders for live order data (transactional data is looked up, not embedded). Shipping is
-// deliberately absent: it would react to payment, not to OrderPlaced.
-// Plain inline SVG, no JavaScript. Every colour comes from CSS (classes below), so the sketch follows
-// the light/dark theme through the design tokens. Two drawings: the full one, and a smaller, still
-// correct subset for phones, where the full one's labels would shrink too small to read.
+// FIG. 01 — how Upskill to AI runs: the home page's blueprint figure. It must stay architecturally
+// correct (see CLAUDE.md) and show no cloud addresses, project IDs, region names or secret names.
+//
+// What it shows:
+//   request path (solid vermilion):   Visitor → Cloudflare Worker (custom domain) → Cloud Run
+//                                     (FastAPI · Docker) → Neon Postgres
+//   build and deploy (dashed teal):   Repo (app + curriculum) → GitHub Actions (build & test)
+//                                     → Cloud Run (deploy, no stored keys)
+//   boxes: vermilion = my code (Cloudflare Worker, which runs my own script; Cloud Run; Repo);
+//          dashed grey = a managed service (Neon Postgres, GitHub Actions); plain = Visitor
+//
+// Drawn like an ink sketch in a notebook: ink outlines and text on the surface colour with a faint
+// grid. Plain inline SVG, no JavaScript. Every colour comes from CSS (classes below), so the figure follows
+// the light/dark theme through the design tokens. Two drawings: the full one, and a narrower layout
+// of the same figure for phones, where the full one's labels would shrink too small to read.
 ---
 
 <figure class="blueprint">
   <svg
     class="bp bp-wide"
     role="img"
-    aria-label="Architecture sketch of an orders platform with an AI assistant. Clients call an API gateway, which routes requests to the Orders service and to the AI assistant. The Orders service owns its database; an OrderPlaced event is published from that database through a transactional outbox to an event bus, and the Billing and Inventory services subscribe to it (Inventory reserves stock). For the AI layer, an Indexer reads help documentation and writes embeddings to a vector index. The AI assistant retrieves relevant passages from the vector index, calls an external LLM API, and looks up live order data with a tool call to the Orders service."
-    viewBox="0 0 560 420"
+    aria-label="Figure 1, how Upskill to AI runs. Request path: a visitor reaches a Cloudflare Worker on the custom domain, which forwards to Cloud Run, running the FastAPI app in Docker, which uses a Neon Postgres database. Build and deploy path: the repo, holding the app and the curriculum, is built and tested by GitHub Actions, which deploys to Cloud Run without stored keys. The Cloudflare Worker, Cloud Run and the repo are my code; Neon Postgres and GitHub Actions are managed services."
+    viewBox="0 0 560 360"
   >
     <defs>
       <pattern id="bp-w-grid" width="24" height="24" patternUnits="userSpaceOnUse">
         <path class="bp-gridline" d="M24 0 L0 0 0 24" />
       </pattern>
-      <marker id="bp-w-teal" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
-        <path class="bp-head-teal" d="M0 0 L8 4 L0 8 z" />
+      <marker id="bp-w-request" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+        <path class="bp-head-request" d="M0 0 L8 4 L0 8 z" />
       </marker>
-      <marker id="bp-w-amber" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
-        <path class="bp-head-amber" d="M0 0 L8 4 L0 8 z" />
+      <marker id="bp-w-build" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+        <path class="bp-head-build" d="M0 0 L8 4 L0 8 z" />
       </marker>
     </defs>
 
-    <rect class="bp-sheet" x="0.75" y="0.75" width="558.5" height="418.5" rx="16" />
-    <rect x="16" y="16" width="528" height="388" fill="url(#bp-w-grid)" />
-    <text class="bp-title" x="40" y="52">FIG. 01 — ORDERS PLATFORM WITH AN AI ASSISTANT</text>
+    <rect class="bp-sheet" x="0.75" y="0.75" width="558.5" height="358.5" rx="16" />
+    <rect x="16" y="16" width="528" height="328" fill="url(#bp-w-grid)" />
+    <text class="bp-title" x="36" y="52">FIG. 01 — HOW UPSKILL TO AI RUNS</text>
 
-    <!-- Row 1, request path: Clients → API gateway → Orders → Orders DB (each service owns its data) -->
-    <rect class="bp-box" x="40" y="88" width="80" height="40" rx="7" /><text class="bp-label" x="80" y="112">Clients</text>
-    <rect class="bp-box" x="156" y="88" width="100" height="40" rx="7" /><text class="bp-label" x="206" y="112">API gateway</text>
-    <rect class="bp-box" x="296" y="88" width="100" height="40" rx="7" /><text class="bp-label" x="346" y="112">Orders</text>
-    <rect class="bp-box" x="432" y="88" width="88" height="40" rx="7" /><text class="bp-label" x="476" y="112">Orders DB</text>
-    <!-- Row 2: the AI assistant (reached through the gateway) and the external LLM it calls -->
-    <rect class="bp-external" x="40" y="168" width="80" height="40" rx="7" /><text class="bp-label" x="80" y="192">LLM API</text>
-    <rect class="bp-ai" x="156" y="168" width="100" height="40" rx="7" /><text class="bp-label" x="206" y="192">AI assistant</text>
-    <!-- Row 3: help documentation (left) and the event bus (right) -->
-    <rect class="bp-box" x="40" y="236" width="80" height="40" rx="7" /><text class="bp-label" x="80" y="260">Help docs</text>
-    <rect class="bp-bus" x="296" y="248" width="224" height="28" rx="14" /><text class="bp-bus-label" x="408" y="266">EVENT BUS</text>
-    <!-- Row 4: the indexing side of the AI layer, and the event subscribers -->
-    <rect class="bp-ai" x="40" y="316" width="80" height="40" rx="7" /><text class="bp-label" x="80" y="340">Indexer</text>
-    <rect class="bp-ai" x="156" y="316" width="100" height="40" rx="7" /><text class="bp-label" x="206" y="340">Vector index</text>
-    <rect class="bp-box" x="296" y="316" width="100" height="40" rx="7" /><text class="bp-label" x="346" y="340">Billing</text>
-    <rect class="bp-box" x="432" y="316" width="88" height="40" rx="7" /><text class="bp-label" x="476" y="340">Inventory</text>
+    <!-- Request path: Visitor → Cloudflare Worker → Cloud Run → Neon Postgres -->
+    <rect class="bp-plain" x="36" y="92" width="72" height="52" rx="7" /><text class="bp-label" x="72" y="122">Visitor</text>
+    <rect class="bp-mine" x="136" y="92" width="124" height="52" rx="7" />
+    <text class="bp-label" x="198" y="115">Cloudflare Worker</text><text class="bp-sub" x="198" y="131">custom domain</text>
+    <rect class="bp-mine" x="288" y="92" width="108" height="52" rx="7" />
+    <text class="bp-label" x="342" y="115">Cloud Run</text><text class="bp-sub" x="342" y="131">FastAPI · Docker</text>
+    <rect class="bp-managed" x="424" y="92" width="104" height="52" rx="7" /><text class="bp-label" x="476" y="122">Neon Postgres</text>
 
-    <!-- Requests (caller → callee) -->
-    <g class="bp-request" marker-end="url(#bp-w-teal)">
-      <path d="M120 108 H152" />
-      <path d="M256 108 H292" />
-      <path d="M396 108 H428" />
-      <path d="M206 128 V164" />
+    <!-- Build and deploy path: Repo → GitHub Actions → Cloud Run -->
+    <rect class="bp-mine" x="36" y="232" width="124" height="52" rx="7" />
+    <text class="bp-label" x="98" y="255">Repo</text><text class="bp-sub" x="98" y="271">app + curriculum</text>
+    <rect class="bp-managed" x="288" y="232" width="108" height="52" rx="7" /><text class="bp-label" x="342" y="262">GitHub Actions</text>
+
+    <g class="bp-request" marker-end="url(#bp-w-request)">
+      <path d="M108 118 H132" />
+      <path d="M260 118 H284" />
+      <path d="M396 118 H420" />
     </g>
-    <!-- Events (message direction): OrderPlaced leaves through the outbox; Billing and Inventory subscribe -->
-    <g class="bp-event" marker-end="url(#bp-w-teal)">
-      <path d="M476 128 V244" />
-      <path d="M346 276 V312" />
-      <path d="M476 276 V312" />
+    <g class="bp-build" marker-end="url(#bp-w-build)">
+      <path d="M160 258 H284" />
+      <path d="M342 232 V148" />
     </g>
-    <!-- AI layer requests (amber: the caller is in the AI layer): the assistant calls the LLM, retrieves from the index and
-         makes a tool call to Orders; the Indexer reads the help docs and writes embeddings to the index -->
-    <g class="bp-ai-flow" marker-end="url(#bp-w-amber)">
-      <path d="M156 188 H124" />
-      <path d="M206 208 V312" />
-      <path d="M80 316 V280" />
-      <path d="M120 336 H152" />
-      <path d="M256 188 H320 V132" />
-    </g>
-    <text class="bp-note bp-note-amber" x="262" y="181">tool call</text>
-    <text class="bp-note bp-note-teal bp-note-end" x="468" y="184">OrderPlaced</text>
-    <text class="bp-note bp-note-teal bp-note-end" x="468" y="197">via outbox</text>
-    <text class="bp-note bp-note-amber" x="214" y="266">retrieve</text>
-    <text class="bp-note bp-note-amber" x="88" y="302">read</text>
-    <text class="bp-note bp-note-amber" x="123" y="329">embed</text>
+    <text class="bp-note bp-note-build bp-note-mid" x="222" y="249">build &amp; test</text>
+    <text class="bp-note bp-note-build" x="350" y="194">deploy, no stored keys</text>
 
     <!-- Legend -->
-    <path class="bp-request" d="M40 386 H62" /><text class="bp-legend" x="68" y="389">request</text>
-    <path class="bp-event" d="M128 386 H150" /><text class="bp-legend" x="156" y="389">event</text>
-    <rect class="bp-ai" x="206" y="380" width="14" height="12" rx="3" /><text class="bp-legend" x="226" y="389">AI layer</text>
-    <rect class="bp-external" x="296" y="380" width="14" height="12" rx="3" /><text class="bp-legend" x="316" y="389">external</text>
+    <path class="bp-request" d="M36 324 H58" /><text class="bp-legend" x="64" y="327">request</text>
+    <path class="bp-build" d="M124 324 H146" /><text class="bp-legend" x="152" y="327">build &amp; deploy</text>
+    <rect class="bp-mine" x="256" y="318" width="14" height="12" rx="3" /><text class="bp-legend" x="276" y="327">my code</text>
+    <rect class="bp-managed" x="336" y="318" width="14" height="12" rx="3" /><text class="bp-legend" x="356" y="327">managed service</text>
   </svg>
 
   <svg
     class="bp bp-narrow"
     role="img"
-    aria-label="Simplified architecture sketch: clients call an API gateway, which routes requests to the Orders service and to the AI assistant. The Orders service owns its database. The AI assistant retrieves relevant passages from a vector index, calls an external LLM API, and looks up live order data with a tool call to Orders. An Indexer reads help documentation and writes embeddings to the vector index."
+    aria-label="Figure 1, how Upskill to AI runs. Request path: a visitor reaches a Cloudflare Worker on the custom domain, which forwards to Cloud Run, running the FastAPI app in Docker, which uses a Neon Postgres database. Build and deploy path: the repo, holding the app and the curriculum, is built and tested by GitHub Actions, which deploys to Cloud Run without stored keys. The Cloudflare Worker, Cloud Run and the repo are my code; Neon Postgres and GitHub Actions are managed services."
     viewBox="0 0 350 372"
   >
     <defs>
       <pattern id="bp-n-grid" width="20" height="20" patternUnits="userSpaceOnUse">
         <path class="bp-gridline" d="M20 0 L0 0 0 20" />
       </pattern>
-      <marker id="bp-n-teal" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
-        <path class="bp-head-teal" d="M0 0 L8 4 L0 8 z" />
+      <marker id="bp-n-request" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+        <path class="bp-head-request" d="M0 0 L8 4 L0 8 z" />
       </marker>
-      <marker id="bp-n-amber" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
-        <path class="bp-head-amber" d="M0 0 L8 4 L0 8 z" />
+      <marker id="bp-n-build" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="7" markerHeight="7" orient="auto">
+        <path class="bp-head-build" d="M0 0 L8 4 L0 8 z" />
       </marker>
     </defs>
 
     <rect class="bp-sheet" x="0.75" y="0.75" width="348.5" height="370.5" rx="14" />
     <rect x="12" y="12" width="326" height="348" fill="url(#bp-n-grid)" />
-    <text class="bp-title bp-title-sm" x="14" y="36">FIG. 01 — ORDERS PLATFORM + AI ASSISTANT</text>
+    <text class="bp-title bp-title-sm" x="14" y="36">FIG. 01 — HOW UPSKILL TO AI RUNS</text>
 
-    <rect class="bp-box" x="14" y="56" width="90" height="32" rx="6" /><text class="bp-label bp-label-sm" x="59" y="76">Clients</text>
-    <rect class="bp-box" x="128" y="56" width="96" height="32" rx="6" /><text class="bp-label bp-label-sm" x="176" y="76">API gateway</text>
-    <rect class="bp-box" x="246" y="56" width="90" height="32" rx="6" /><text class="bp-label bp-label-sm" x="291" y="76">Orders</text>
-    <rect class="bp-external" x="14" y="128" width="90" height="32" rx="6" /><text class="bp-label bp-label-sm" x="59" y="148">LLM API</text>
-    <rect class="bp-ai" x="128" y="128" width="96" height="32" rx="6" /><text class="bp-label bp-label-sm" x="176" y="148">AI assistant</text>
-    <rect class="bp-box" x="246" y="128" width="90" height="32" rx="6" /><text class="bp-label bp-label-sm" x="291" y="148">Orders DB</text>
-    <rect class="bp-ai" x="128" y="212" width="96" height="32" rx="6" /><text class="bp-label bp-label-sm" x="176" y="232">Vector index</text>
-    <rect class="bp-ai" x="246" y="212" width="90" height="32" rx="6" /><text class="bp-label bp-label-sm" x="291" y="232">Indexer</text>
-    <rect class="bp-box" x="246" y="284" width="90" height="32" rx="6" /><text class="bp-label bp-label-sm" x="291" y="304">Help docs</text>
+    <!-- Request path down the right: Visitor → Cloudflare Worker → Cloud Run → Neon Postgres.
+         Columns are narrow (left 100, right 116) so the deploy note fits in the gap beside its arrow. -->
+    <rect class="bp-plain" x="220" y="56" width="116" height="30" rx="6" /><text class="bp-label bp-label-sm" x="278" y="75">Visitor</text>
+    <rect class="bp-mine" x="220" y="116" width="116" height="40" rx="6" />
+    <text class="bp-label bp-label-sm" x="278" y="133">Cloudflare Worker</text><text class="bp-sub bp-sub-sm" x="278" y="147">custom domain</text>
+    <rect class="bp-mine" x="220" y="186" width="116" height="40" rx="6" />
+    <text class="bp-label bp-label-sm" x="278" y="203">Cloud Run</text><text class="bp-sub bp-sub-sm" x="278" y="217">FastAPI · Docker</text>
+    <rect class="bp-managed" x="220" y="256" width="116" height="30" rx="6" /><text class="bp-label bp-label-sm" x="278" y="275">Neon Postgres</text>
 
-    <g class="bp-request" marker-end="url(#bp-n-teal)">
-      <path d="M104 72 H124" />
-      <path d="M224 72 H242" />
-      <path d="M291 88 V124" />
-      <path d="M176 88 V124" />
+    <!-- Build and deploy path on the left: Repo → GitHub Actions → Cloud Run -->
+    <rect class="bp-mine" x="14" y="116" width="100" height="40" rx="6" />
+    <text class="bp-label bp-label-sm" x="64" y="133">Repo</text><text class="bp-sub bp-sub-sm" x="64" y="147">app + curriculum</text>
+    <rect class="bp-managed" x="14" y="186" width="100" height="40" rx="6" /><text class="bp-label bp-label-sm" x="64" y="210">GitHub Actions</text>
+
+    <g class="bp-request" marker-end="url(#bp-n-request)">
+      <path d="M278 86 V112" />
+      <path d="M278 156 V182" />
+      <path d="M278 226 V252" />
     </g>
-    <g class="bp-ai-flow" marker-end="url(#bp-n-amber)">
-      <path d="M128 144 H108" />
-      <path d="M176 160 V208" />
-      <path d="M246 228 H228" />
-      <path d="M291 244 V280" />
-      <path d="M212 128 V108 H262 V92" />
+    <g class="bp-build" marker-end="url(#bp-n-build)">
+      <path d="M64 156 V182" />
+      <path d="M114 206 H216" />
     </g>
-    <text class="bp-note bp-note-amber" x="202" y="103">tool call</text>
-    <text class="bp-note bp-note-amber" x="184" y="190">retrieve</text>
-    <text class="bp-note bp-note-amber" x="299" y="266">read</text>
+    <text class="bp-note bp-note-build" x="72" y="173">build &amp; test</text>
+    <text class="bp-note bp-note-build bp-note-mid" x="165" y="199">deploy,</text>
+    <text class="bp-note bp-note-build bp-note-mid" x="165" y="221">no stored keys</text>
 
-    <path class="bp-request" d="M14 344 H34" /><text class="bp-legend bp-legend-sm" x="40" y="347">request</text>
-    <rect class="bp-ai" x="100" y="338" width="12" height="11" rx="3" /><text class="bp-legend bp-legend-sm" x="118" y="347">AI layer</text>
-    <rect class="bp-external" x="184" y="338" width="12" height="11" rx="3" /><text class="bp-legend bp-legend-sm" x="202" y="347">external</text>
+    <path class="bp-request" d="M14 318 H34" /><text class="bp-legend bp-legend-sm" x="40" y="321">request</text>
+    <path class="bp-build" d="M110 318 H130" /><text class="bp-legend bp-legend-sm" x="136" y="321">build &amp; deploy</text>
+    <rect class="bp-mine" x="14" y="333" width="12" height="11" rx="3" /><text class="bp-legend bp-legend-sm" x="32" y="342">my code</text>
+    <rect class="bp-managed" x="110" y="333" width="12" height="11" rx="3" /><text class="bp-legend bp-legend-sm" x="128" y="342">managed service</text>
   </svg>
 </figure>
 
 <style>
   .blueprint {
     margin: 0;
-    /* The sketch's own amber, deep enough for lines and labels in light mode (WCAG 3:1 for graphics,
-       4.5:1 for small text); the brand amber is decorative and too light for that (2.16:1). */
-    --bp-amber: light-dark(#b0701c, #f0b45a);
-    --bp-amber-text: light-dark(#8a5a17, #f0b45a);
-    --bp-external: light-dark(#8a847a, #7c766c);
   }
 
   .bp {
     display: block;
     width: 100%;
     height: auto;
-    filter: drop-shadow(0 18px 40px rgb(29 27 24 / 0.08));
   }
 
-  /* Phones get the smaller drawing; the full one from 36rem (about 576px) up. */
+  /* Phones get the narrower layout; the full one from 36rem (about 576px) up. */
   .bp-wide {
     display: none;
   }
@@ -176,6 +153,7 @@
     }
   }
 
+  /* The notebook page: surface colour, a hairline edge and a faint grid. */
   .bp-sheet {
     fill: var(--color-surface);
     stroke: var(--color-border);
@@ -184,67 +162,61 @@
 
   .bp-gridline {
     fill: none;
-    stroke: var(--color-accent);
-    stroke-opacity: 0.09;
+    stroke: var(--color-grid);
   }
 
-  .bp-box,
-  .bp-ai,
-  .bp-external,
-  .bp-bus {
+  .bp-plain,
+  .bp-mine,
+  .bp-managed {
     stroke-width: 1.5;
   }
 
-  .bp-box {
+  /* Plain box in ink: the visitor. */
+  .bp-plain {
+    fill: var(--color-surface);
+    stroke: var(--color-text);
+  }
+
+  /* Vermilion box: my code. An ink-sketch outline only: the fill is the sheet's own colour, so the
+     box looks unfilled while the grid stays out from behind its label (like the other boxes). */
+  .bp-mine {
     fill: var(--color-surface);
     stroke: var(--color-accent);
   }
 
-  .bp-ai {
-    fill: var(--color-warm-soft);
-    stroke: var(--bp-amber);
-  }
-
-  .bp-external {
-    fill: var(--color-bg);
-    stroke: var(--bp-external);
+  /* Dashed grey box: a managed service. Faint grey is ≥ 3:1 on the sheet, enough for graphics. */
+  .bp-managed {
+    fill: var(--color-surface);
+    stroke: var(--color-text-faint);
     stroke-dasharray: 4 3;
   }
 
-  .bp-bus {
-    fill: var(--color-accent-soft);
-    stroke: var(--color-accent);
-  }
-
   .bp-request,
-  .bp-event,
-  .bp-ai-flow {
+  .bp-build {
     fill: none;
     stroke-width: 1.5;
   }
 
-  .bp-request,
-  .bp-event {
+  /* Request path: solid vermilion. */
+  .bp-request {
     stroke: var(--color-accent);
   }
 
-  .bp-event {
+  /* Build and deploy path: dashed teal (the figure's secondary layer). */
+  .bp-build {
+    stroke: var(--color-secondary);
     stroke-dasharray: 5 4;
   }
 
-  .bp-ai-flow {
-    stroke: var(--bp-amber);
-  }
-
-  .bp-head-teal {
+  .bp-head-request {
     fill: var(--color-accent);
   }
 
-  .bp-head-amber {
-    fill: var(--bp-amber);
+  .bp-head-build {
+    fill: var(--color-secondary);
   }
 
-  /* Text: JetBrains Mono, like the site's other technical labels. */
+  /* Text in ink, in JetBrains Mono like the site's other technical labels. */
   .bp text {
     font-family: var(--font-mono);
   }
@@ -252,16 +224,16 @@
   .bp-title {
     font-size: 11px;
     letter-spacing: 1.4px;
-    fill: var(--color-accent);
+    fill: var(--color-text);
   }
 
   .bp-title-sm {
     font-size: 9px;
-    letter-spacing: 1.2px;
+    letter-spacing: 1px;
   }
 
   .bp-label {
-    font-size: 12px;
+    font-size: 11px;
     fill: var(--color-text);
     text-anchor: middle;
   }
@@ -270,13 +242,15 @@
     font-size: 10px;
   }
 
-  .bp-bus-label {
-    font-size: 10px;
-    letter-spacing: 2.4px;
-    fill: var(--color-accent);
+  .bp-sub {
+    font-size: 9.5px;
+    fill: var(--color-text-muted);
     text-anchor: middle;
   }
 
+  .bp-sub-sm {
+    font-size: 8.5px;
+  }
 
   .bp-note {
     font-size: 10px;
@@ -286,16 +260,13 @@
     font-size: 9px;
   }
 
-  .bp-note-end {
-    text-anchor: end;
+  .bp-note-mid {
+    text-anchor: middle;
   }
 
-  .bp-note-teal {
-    fill: var(--color-accent);
-  }
-
-  .bp-note-amber {
-    fill: var(--bp-amber-text);
+  /* Notes on the build path share its teal (4.5:1 or more on the sheet in both themes). */
+  .bp-note-build {
+    fill: var(--color-secondary);
   }
 
   .bp-legend {

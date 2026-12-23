@@ -31,20 +31,20 @@
   color-scheme: light dark;
 
   /* Colors: light-dark(light value, dark value). The browser picks one based on color-scheme.
-     Palette from the design brief: warm "paper" / warm charcoal neutrals, a deep teal accent,
-     and amber for warm touches. Every text pair is ≥ 4.5:1 in both themes (checked in D.3). */
-  --color-bg: light-dark(#faf8f4, #12110f); /* page background */
-  --color-bg-2: light-dark(#f3efe7, #191714); /* tinted bands, active nav pill */
-  --color-surface: light-dark(#ffffff, #1c1a17); /* cards, code blocks, secondary buttons */
-  --color-text: light-dark(#1d1b18, #efeae2);
-  --color-text-muted: light-dark(#5d5850, #aaa397); /* dates, captions, secondary text */
-  --color-text-faint: light-dark(#8a847a, #7c766c); /* LARGE text only (3.5:1 / 4.2:1) */
-  --color-border: light-dark(#e6e0d5, #2e2b27); /* hairlines and card borders */
-  --color-accent: light-dark(#0e6f66, #4fc7b7); /* teal: links, labels, icons, focus ring */
-  --color-accent-soft: light-dark(#d5ece8, #16332f); /* icon tiles */
-  --color-warm: light-dark(#e8a33d, #f0b45a); /* amber: glow, terminal highlight (decorative) */
-  --color-warm-soft: light-dark(#fbe7c6, #3a2c17); /* highlighter marks behind text */
-  --color-grid: light-dark(rgb(29 27 24 / 0.06), rgb(239 234 226 / 0.05)); /* blueprint grid lines */
+     Palette: black ink on white paper, one vermilion accent, and teal for a figure's secondary layer.
+     Every text pair is ≥ 4.5:1 in both themes (checked 2026-12-23); faint is for large text. */
+  --color-bg: light-dark(#ffffff, #0e0e0e); /* page background */
+  --color-bg-2: light-dark(#f5f5f5, #151515); /* tinted bands, active nav pill */
+  --color-surface: light-dark(#fafafa, #171717); /* cards, figure sheet, secondary buttons */
+  --color-text: light-dark(#111111, #ededed); /* ink: body text, headings, primary buttons */
+  --color-text-muted: light-dark(#525252, #a3a3a3); /* dates, captions, secondary text */
+  --color-text-faint: light-dark(#737373, #858585); /* large text, hover outlines, managed boxes */
+  --color-border: light-dark(#e5e5e5, #262626); /* hairlines and card borders */
+  --color-accent: light-dark(#c2410c, #fb8c5a); /* vermilion: text links, focus ring, "my code" boxes */
+  --color-accent-soft: light-dark(#ffedd5, #3a1a0b); /* soft vermilion fill (not used at the moment) */
+  --color-secondary: light-dark(#0f766e, #2dd4bf); /* teal: a figure's secondary layer */
+  --color-secondary-soft: light-dark(#ccfbf1, #0b2e2b); /* soft teal fill, if a figure needs one */
+  --color-grid: light-dark(rgb(17 17 17 / 0.06), rgb(237 237 237 / 0.05)); /* figure grid lines */
 
   /* Fonts: body text uses the operating system's own font (nothing to download); headings use
      Manrope and code/labels use JetBrains Mono (see section 0). Each lists fallbacks in order. */
@@ -339,7 +339,7 @@ hr {
     padding: 0;
   }
 
-  /* White paper: drop the screen's warm page colour, so the PDF looks the same whether or not
+  /* White paper: drop the screen's page colour, so the PDF looks the same whether or not
      the print settings include backgrounds (the headless Chrome command prints them). */
   body {
     font-size: 11pt;

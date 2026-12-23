@@ -1,7 +1,13 @@
 ---
 // Site header: my name (links home) and the main navigation, built from NAV in src/config.ts.
 import { SITE, NAV } from '../config';
+import { hasNotes } from '../lib/posts';
 import ThemeToggle from './ThemeToggle.astro';
+
+// "Notes" (/blog) joins the menu between About and Resume once there are enough published posts.
+const navItems = (await hasNotes())
+  ? NAV.flatMap((item) => (item.href === '/about' ? [item, { label: 'Notes', href: '/blog' }] : [item]))
+  : NAV;
 
 // The current page's path without a trailing slash ("/about/" → "/about"), so it compares cleanly with NAV.
 const currentPath = Astro.url.pathname.replace(/\/$/, '') || '/';
@@ -19,7 +25,7 @@ function isCurrent(href: string) {
     <nav aria-label="Main">
       <ul>
         {
-          NAV.map((item) => (
+          navItems.map((item) => (
             <li>
               <a href={item.href} aria-current={isCurrent(item.href) ? 'page' : undefined}>
                 {item.label}
