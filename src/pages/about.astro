@@ -2,8 +2,8 @@
 import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE, SOCIALS, UPSKILL } from '../config';
-// Placeholder until the real photo (metadata stripped) replaces this file.
-import portrait from '../assets/profile-placeholder.png';
+// My photo: cropped to a 400×400 square (2× the largest display size) with its metadata stripped.
+import portrait from '../assets/profile.png';
 
 // Structured data (JSON-LD): tells search engines this site is about a person, and links my profiles.
 // Built as an object and turned into text with JSON.stringify, which escapes it safely.
@@ -30,7 +30,7 @@ const person = {
     <Image
       class="portrait"
       src={portrait}
-      alt="Placeholder for a photo of Ranbir Singh Narang"
+      alt="Photo of Ranbir Singh Narang"
       width={200}
       height={200}
       densities={[1, 2]}
