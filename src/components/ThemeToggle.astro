@@ -1,14 +1,22 @@
 ---
-// Light/dark toggle button. Shown only when JavaScript runs (/theme-init.js sets data-theme on
-// <html>); without JavaScript the site simply follows the OS setting.
+// Light/dark toggle button: two states, and the icon shows the action (the theme a click switches
+// to). Its name says the same in words ("Switch to dark theme"): hidden text that doubles as a
+// quick tooltip on hover or keyboard focus. The site follows the OS setting until the visitor clicks; clicking back to the OS's own
+// theme forgets the saved choice, so the site follows the OS again.
+// Shown only when JavaScript runs (/theme-init.js sets data-theme on <html>); without JavaScript
+// the site simply follows the OS setting.
 ---
 
-<button class="theme-toggle" type="button" aria-label="Dark mode" aria-pressed="false">
+<button class="theme-toggle" type="button">
+  {/* The button's name, kept in step with the theme by the script below. Hidden on screen, except
+      on hover or keyboard focus, when it shows as the tooltip (styles below). One element for
+      both, so screen readers hear the name once. */}
+  <span class="visually-hidden toggle-name">Switch theme</span>
   {/* Moon: shown in light mode (click for dark). Sun: shown in dark mode (click for light). */}
-  <svg class="icon-moon" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+  <svg class="icon-moon" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
     <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
   </svg>
-  <svg class="icon-sun" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+  <svg class="icon-sun" viewBox="0 0 24 24" width="16" height="16" aria-hidden="true">
     <circle cx="12" cy="12" r="4.5"></circle>
     <path
       d="M12 1.5v2.5M12 20v2.5M4.6 4.6l1.8 1.8M17.6 17.6l1.8 1.8M1.5 12H4M20 12h2.5M4.6 19.4l1.8-1.8M17.6 6.4l1.8-1.8"
@@ -17,9 +25,10 @@
 </button>
 
 <script>
-  // aria-pressed="true" means dark mode is on; screen readers announce it as "Dark mode, pressed".
   const root = document.documentElement;
   const button = document.querySelector<HTMLButtonElement>('.theme-toggle');
+  const label = button?.querySelector('.toggle-name');
+  const osDark = window.matchMedia('(prefers-color-scheme: dark)');
 
   function readSaved() {
     try {
@@ -29,25 +38,41 @@
     }
   }
 
+  // The name describes what a click does: switch to the opposite of the theme showing now.
+  // Set as text (textContent); the same text is the tooltip.
   function syncButton() {
-    button?.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'));
+    if (!label) return;
+    const target = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    label.textContent = `Switch to ${target} theme`;
   }
 
   syncButton();
 
   button?.addEventListener('click', () => {
     const next = root.dataset.theme === 'dark' ? 'light' : 'dark';
+    const system = osDark.matches ? 'dark' : 'light';
     root.dataset.theme = next;
     try {
-      localStorage.setItem('theme', next);
+      // Back on the OS's own theme: forget the saved choice, so the site follows the OS again.
+      // Otherwise remember the choice. Decided only here, on a click, never on an OS change.
+      if (next === system) localStorage.removeItem('theme');
+      else localStorage.setItem('theme', next);
     } catch {
       // Storage blocked: the choice still applies on this page, it just isn't remembered.
     }
     syncButton();
   });
 
-  // Until the visitor picks a theme themselves, keep following OS changes (e.g. auto dark at night).
-  window.matchMedia('(prefers-color-scheme: dark)').addEventListener('change', (event) => {
+  // Esc hides the tooltip without moving the pointer or focus (WCAG 1.4.13); it comes back the
+  // next time the button is hovered or focused.
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') button?.classList.add('tooltip-dismissed');
+  });
+  button?.addEventListener('mouseleave', () => button.classList.remove('tooltip-dismissed'));
+  button?.addEventListener('blur', () => button.classList.remove('tooltip-dismissed'));
+
+  // While no choice is saved, keep following OS changes (e.g. auto dark at night).
+  osDark.addEventListener('change', (event) => {
     if (readSaved()) return;
     root.dataset.theme = event.matches ? 'dark' : 'light';
     syncButton();
@@ -56,18 +81,21 @@
 
 <style>
   /* Hidden until /theme-init.js has run, since the button needs JavaScript to work. */
+  /* Same design as the home page's "Now building" pill: a rounded outline on the card colour and a
+     muted icon; on hover the icon turns ink and the border a stronger grey (kept quieter than the
+     pill's vermilion). 16px icon + 4px × 10px
+     padding + 1px border ≈ 38 × 26px, above WCAG's 24px minimum target size. */
   .theme-toggle {
+    position: relative; /* the tooltip is placed against the button */
     display: none;
     place-items: center;
-    width: 2.5rem;
-    height: 2.5rem;
-    padding: 0;
+    padding: var(--space-1) 0.625rem;
     border: 1px solid var(--color-border);
-    border-radius: 10px;
+    border-radius: 999px;
     background: var(--color-surface);
-    color: var(--color-text);
+    color: var(--color-text-muted);
     cursor: pointer;
-    transition: border-color 150ms ease;
+    transition: color 150ms ease; /* the same colour fade the pill gets from the site's link style */
   }
 
   :global(:root[data-theme]) .theme-toggle {
@@ -76,6 +104,7 @@
 
   .theme-toggle:hover {
     border-color: var(--color-text-faint);
+    color: var(--color-text);
   }
 
   svg {
@@ -84,6 +113,52 @@
     stroke-width: 2;
     stroke-linecap: round;
     stroke-linejoin: round;
+  }
+
+  /* The tooltip is the button's name (visually hidden by the global helper), styled here and
+     placed just below the button, right-aligned. While hidden it's clipped to nothing, so this
+     look only shows when the rules below undo the hiding. */
+  .toggle-name {
+    top: 100%;
+    right: 0;
+    z-index: 10;
+    padding: 0.125rem 0.45rem;
+    border: 1px solid var(--color-border);
+    border-radius: 5px;
+    background: var(--color-surface);
+    color: var(--color-text);
+    font-size: 0.75rem;
+    line-height: 1.4;
+    translate: 0 4px;
+  }
+
+  /* Shown instantly on keyboard focus, and on hover on devices with a real hover (so a tap on a
+     phone doesn't leave it stuck), unless Esc dismissed it. The browser's own `title` tooltip
+     waits about a second and never shows on keyboard focus. */
+  .theme-toggle:focus-visible:not(.tooltip-dismissed) .toggle-name {
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+  }
+
+  @media (hover: hover) {
+    .theme-toggle:hover:not(.tooltip-dismissed) .toggle-name {
+      width: auto;
+      height: auto;
+      margin: 0;
+      overflow: visible;
+      clip: auto;
+    }
+  }
+
+  /* An invisible bridge over the 4px gap, so the pointer can move onto the tooltip without it
+     disappearing (WCAG 1.4.13: hoverable). */
+  .toggle-name::before {
+    content: '';
+    position: absolute;
+    inset: -5px 0 100% 0;
   }
 
   /* Show the icon for the theme a click would switch to. */
