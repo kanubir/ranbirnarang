@@ -249,8 +249,22 @@ import { formatYearMonth } from '../lib/format';
       display: none;
     }
 
+    /* Less space between sections, entries and skill groups, and slightly smaller text (below),
+       so the resume fits on two pages. */
     section {
-      margin-top: var(--space-4);
+      margin-top: var(--space-3);
+    }
+
+    .entry {
+      margin-top: var(--space-3);
+    }
+
+    .skill-group + .skill-group {
+      margin-top: var(--space-2);
+    }
+
+    .resume {
+      font-size: 10.5pt;
     }
 
     .entry,
