@@ -58,6 +58,38 @@ import { formatYearMonth } from '../lib/format';
       }
     </section>
 
+    {/* Projects: what I founded or build myself, outside an employer. Same entry layout as Experience. */}
+    {
+      resume.projects.length > 0 && (
+        <section aria-labelledby="projects-heading">
+          <h2 id="projects-heading">Projects</h2>
+          {resume.projects.map((project) => (
+            <article class="entry">
+              <div class="entry-heading">
+                <h3>{project.role}</h3>
+                <p class="dates">
+                  <time datetime={project.start}>{formatYearMonth(project.start)}</time> –{' '}
+                  {project.end === 'present' ? (
+                    'Present'
+                  ) : (
+                    <time datetime={project.end}>{formatYearMonth(project.end)}</time>
+                  )}
+                </p>
+              </div>
+              <p class="muted">{project.name}</p>
+              {project.highlights.length > 0 && (
+                <ul>
+                  {project.highlights.map((highlight) => (
+                    <li>{highlight}</li>
+                  ))}
+                </ul>
+              )}
+            </article>
+          ))}
+        </section>
+      )
+    }
+
     <section aria-labelledby="education-heading">
       <h2 id="education-heading">Education</h2>
       {

@@ -13,6 +13,15 @@ export interface Experience {
   highlights: string[]; // what I built or led, and the impact
 }
 
+/** Something I founded or build myself, outside an employer (shown in its own "Projects" section). */
+export interface Project {
+  role: string;
+  name: string;
+  start: YearMonth;
+  end: YearMonth | 'present';
+  highlights: string[];
+}
+
 export interface Education {
   degree: string;
   school: string;
@@ -35,6 +44,7 @@ export interface SkillGroup {
 export interface Resume {
   location: string;
   summary: string[];
+  projects: Project[];
   experience: Experience[];
   education: Education[];
   certifications: Certification[];
@@ -45,23 +55,40 @@ export const resume: Resume = {
   location: 'Toronto, ON',
 
   summary: [
-    'Technical Lead with experience designing and developing high-volume backend systems supporting millions of users across customer-facing platforms.',
+    'Technical Lead with 13+ years of experience designing and developing high-volume backend systems supporting millions of users across customer-facing platforms.',
     'Strong background in distributed systems, microservices, and event-driven architecture, focused on building reliable and maintainable applications.',
     'Proven ability to lead and mentor engineering teams, contributing across system design, development, performance optimization, and delivery of production-grade software solutions.',
-    'Hands-on experience designing and delivering enterprise Generative AI solutions, including RAG-based knowledge retrieval systems, using LangChain, OpenAI APIs, and vector databases.',
+    'Hands-on experience designing and delivering enterprise Generative AI solutions, including RAG-based knowledge retrieval systems, using LangChain, the OpenAI API, and vector databases.',
   ],
 
   // Newest first.
+  projects: [
+    {
+      role: 'Founder & Developer',
+      name: 'Upskill to AI',
+      start: '2026-08',
+      end: 'present',
+      highlights: [],
+    },
+  ],
+  // Newest first.
   experience: [
     {
-      role: 'Technical Lead',
+      role: 'Senior Software Consultant',
+      company: 'Lifemark (a Loblaw company)',
+      start: '2026-08',
+      end: '2026-10',
+      highlights: [],
+    },
+    {
+      role: 'Technical Lead / Application Architect',
       company: 'Bell Canada',
       start: '2024-08',
       end: '2026-06',
       highlights: [],
     },
     {
-      role: 'Technical Lead',
+      role: 'Technical Lead / Application Architect',
       company: 'IBM',
       start: '2019-08',
       end: '2024-08',
@@ -114,8 +141,9 @@ export const resume: Resume = {
     {
       name: 'Frameworks & Libraries',
       skills: [
-        'ASP.NET (Web API, MVC, Web Forms)',
+        'ASP.NET (Web API, MVC, Razor Pages, Web Forms)',
         '.NET Core',
+        'FastAPI',
         'Entity Framework',
         'ADO.NET',
         'SignalR',
@@ -128,21 +156,22 @@ export const resume: Resume = {
         'Kendo UI',
       ],
     },
-    { name: 'API & Integration', skills: ['REST API', 'GraphQL API', 'Kafka'] },
+    { name: 'API & Integration Technologies', skills: ['REST API', 'GraphQL API', 'Kafka'] },
     {
       name: 'Databases & Datastores',
       skills: [
         'MS SQL Server',
         'Oracle RDBMS',
         'PostgreSQL',
-        'Red Hat Data Grid (distributed caching, Redis-equivalent)',
+        'Redis',
+        'Red Hat Data Grid',
       ],
     },
     {
       name: 'Cloud & Infrastructure',
       skills: [
-        'OpenShift',
-        'Azure (Web Apps, Functions, Cosmos DB, Blob Storage, Front Door and CDN)',
+        'OpenShift (Kubernetes)',
+        'Azure (App Service, Functions, Cosmos DB, Blob Storage, Front Door and CDN)',
         'Docker',
         'Terraform',
       ],
@@ -151,24 +180,27 @@ export const resume: Resume = {
     {
       name: 'AI & AI-Assisted Development',
       skills: [
-        'OpenAI APIs',
+        'LLMs',
+        'Claude API',
+        'OpenAI API',
         'LangChain',
         'Retrieval-Augmented Generation (RAG)',
         'Vector Databases (FAISS)',
         'Vector Embeddings',
         'Agent-Based Workflows',
         'Claude Code',
-        'GitHub Copilot CLI',
+        'GitHub Copilot',
       ],
     },
     {
       name: 'DevOps & Version Control',
       skills: [
+        'CI/CD',
         'GitHub Actions',
         'Git',
         'GitHub',
         'GitLab',
-        'Azure DevOps',
+        'Azure DevOps (Boards, Pipelines, Repos, Test Plans, Artifacts)',
         'VSTS',
         'TFS',
         'SVN',
@@ -193,6 +225,7 @@ export const resume: Resume = {
     {
       name: 'Core Competencies',
       skills: [
+        'System Design',
         'Application Design and Architecture',
         'Distributed Systems',
         'Microservices',
@@ -201,6 +234,7 @@ export const resume: Resume = {
         'Performance Optimization',
         'Observability',
         'Technical Leadership',
+        'Agile/Scrum (Certified SAFe® 5 Practitioner)',
         'DevOps Automation',
         'AI/GenAI Prototyping',
       ],
