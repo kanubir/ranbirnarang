@@ -1,9 +1,13 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { SITE, SOCIALS, UPSKILL } from '../config';
 // My photo: cropped to a 400×400 square (2× the largest display size) with its metadata stripped.
 import portrait from '../assets/profile.png';
+
+// The photo's 400px WebP (the same file the <Image> below already makes for sharp screens), as a
+// full address, so search engines have an official picture of me.
+const photo = await getImage({ src: portrait, width: 400, height: 400 });
 
 // Structured data (JSON-LD): tells search engines this site is about a person, and links my profiles.
 // Built as an object and turned into text with JSON.stringify, which escapes it safely.
@@ -13,6 +17,7 @@ const person = {
   name: SITE.name,
   url: SITE.url,
   jobTitle: SITE.role,
+  image: new URL(photo.src, Astro.site).href,
   sameAs: SOCIALS.map((social) => social.href),
 };
 ---
@@ -37,9 +42,9 @@ const person = {
       priority
     />
     <p>
-      Hello, I'm Ranbir, a technical lead with 13 years in software engineering. Most of that time
-      I've spent building backend systems at telecom scale: for the last seven years, at IBM and
-      Bell Canada, on the Mobility and Residential Services platforms.
+      Hello, I'm Ranbir, a technical lead with 13 years in software engineering. I spent seven of
+      those years building backend systems at telecom scale, first through IBM and then directly
+      with Bell Canada, on the Mobility and Residential Services platforms.
     </p>
     <p>
       I started my career as a developer, and over the years grew into designing distributed

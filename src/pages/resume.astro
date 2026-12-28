@@ -240,8 +240,10 @@ import { formatYearMonth } from '../lib/format';
 
   /* Printed resume: no button, tighter spacing, and no entry split across two pages. */
   @media print {
+    /* Full page width on paper, and slightly smaller text so the resume fits on two pages. */
     .resume {
       max-width: none;
+      font-size: 10.5pt;
     }
 
     .resume-actions,
@@ -249,8 +251,7 @@ import { formatYearMonth } from '../lib/format';
       display: none;
     }
 
-    /* Less space between sections, entries and skill groups, and slightly smaller text (below),
-       so the resume fits on two pages. */
+    /* Less space between sections, entries and skill groups, so the resume fits on two pages. */
     section {
       margin-top: var(--space-3);
     }
@@ -261,10 +262,6 @@ import { formatYearMonth } from '../lib/format';
 
     .skill-group + .skill-group {
       margin-top: var(--space-2);
-    }
-
-    .resume {
-      font-size: 10.5pt;
     }
 
     .entry,
