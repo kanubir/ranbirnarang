@@ -1,11 +1,15 @@
 ---
 // Home page: an engineer's notebook. A hero with the blueprint figure, then plain sections in one
 // column: Now, Upskill to AI, Notes (once there are posts), Earlier work, Say hello.
+import { Image } from 'astro:assets';
 import BaseLayout from '../layouts/BaseLayout.astro';
 import BlueprintSketch from '../components/BlueprintSketch.astro';
 import { SITE, UPSKILL, NOW_UPDATED } from '../config';
 import { getPublishedPosts, NOTES_MIN_POSTS } from '../lib/posts';
 import { formatDate, formatMonthYear } from '../lib/format';
+// The top of upskilltoai.ca, captured in its light and dark themes (metadata stripped).
+import upskillLight from '../assets/upskill-to-ai-light.png';
+import upskillDark from '../assets/upskill-to-ai-dark.png';
 
 // Notes: the 3 newest published posts, shown only from NOTES_MIN_POSTS posts on.
 const posts = await getPublishedPosts();
@@ -20,6 +24,8 @@ if (nowAgeDays > 45) {
 }
 
 const UPSKILL_CODE = 'https://github.com/upskilltoai/upskill-to-ai';
+const SCREENSHOT_ALT =
+  'The Upskill to AI home page, with the headline "From Software Engineer to AI Engineer."';
 ---
 
 {/* No title on the home page, so the tab shows just the site title. */}
@@ -71,28 +77,49 @@ const UPSKILL_CODE = 'https://github.com/upskilltoai/upskill-to-ai';
     </section>
 
     {/* ---------- Upskill to AI ---------- */}
-    <section class="section" aria-labelledby="upskill-heading">
-      <h2 id="upskill-heading">Upskill to AI</h2>
-      <p>
-        A free path that takes software engineers into AI engineering. Each skill is proven with your
-        own work, checked automatically.
-      </p>
-      {/* One fact per line (see .fact below). */}
-      <p class="facts">
-        <span class="fact">Live since December 2026</span>
-        <span class="fact">Phase 1: 8 topics, 49 steps, about 25 hours</span>
-        <span class="fact">Free to use</span>
-      </p>
-      <p class="text-links">
-        <a href={UPSKILL.href} target="_blank" rel="noopener">
-          Visit upskilltoai.ca <span aria-hidden="true">↗</span>
-          <span class="visually-hidden">(opens in a new tab)</span>
-        </a>
-        <a href={UPSKILL_CODE} target="_blank" rel="noopener">
-          See the code <span aria-hidden="true">↗</span>
-          <span class="visually-hidden">(opens in a new tab)</span>
-        </a>
-      </p>
+    <section class="section upskill" aria-labelledby="upskill-heading">
+      <div class="upskill-text">
+        <h2 id="upskill-heading">Upskill to AI</h2>
+        <p>
+          A free path that takes software engineers into AI engineering. Each skill is proven with your
+          own work, checked automatically.
+        </p>
+        {/* One fact per line (see .fact below). */}
+        <p class="facts">
+          <span class="fact">Live since December 2026</span>
+          <span class="fact">Phase 1: 8 topics, 49 steps, about 25 hours</span>
+          <span class="fact">Free to use</span>
+        </p>
+        <p class="text-links">
+          <a href={UPSKILL.href} target="_blank" rel="noopener">
+            Visit upskilltoai.ca <span aria-hidden="true">↗</span>
+            <span class="visually-hidden">(opens in a new tab)</span>
+          </a>
+          <a href={UPSKILL_CODE} target="_blank" rel="noopener">
+            See the code <span aria-hidden="true">↗</span>
+            <span class="visually-hidden">(opens in a new tab)</span>
+          </a>
+        </p>
+      </div>
+      {/* Two copies, one per theme; the CSS below shows the one that matches the page. Both load
+          lazily, so the browser skips the hidden one. */}
+      <a class="screenshot" href={UPSKILL.href} target="_blank" rel="noopener">
+        <Image
+          class="shot-light"
+          src={upskillLight}
+          alt={SCREENSHOT_ALT}
+          widths={[480, 720, 960, 1440]}
+          sizes="(min-width: 56rem) 30rem, 100vw"
+        />
+        <Image
+          class="shot-dark"
+          src={upskillDark}
+          alt={SCREENSHOT_ALT}
+          widths={[480, 720, 960, 1440]}
+          sizes="(min-width: 56rem) 30rem, 100vw"
+        />
+        <span class="visually-hidden">(opens in a new tab)</span>
+      </a>
     </section>
 
     {/* ---------- Notes (only once there are enough published posts) ---------- */}
@@ -215,7 +242,8 @@ const UPSKILL_CODE = 'https://github.com/upskilltoai/upskill-to-ai';
   }
 
   /* ---------- The notebook: one left-aligned column below the hero ---------- */
-  .notebook {
+  /* The lines between sections span the page; the text keeps a comfortable reading width. */
+  .section > * {
     max-width: var(--content-width);
   }
 
@@ -228,7 +256,8 @@ const UPSKILL_CODE = 'https://github.com/upskilltoai/upskill-to-ai';
     font-size: clamp(1.6rem, 1.2rem + 1.6vw, 2.1rem);
   }
 
-  .section > * + * {
+  .section > * + *,
+  .upskill-text > * + * {
     margin-top: var(--space-3);
   }
 
@@ -282,6 +311,64 @@ const UPSKILL_CODE = 'https://github.com/upskilltoai/upskill-to-ai';
 
   .text-links a:hover {
     text-decoration: underline;
+  }
+
+  /* Upskill to AI: the screenshot sits under the text on phones and beside it on wide screens. */
+  .screenshot {
+    display: block;
+  }
+
+  .section > .screenshot {
+    margin-top: var(--space-5);
+  }
+
+  @media (min-width: 56rem) {
+    .upskill {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: var(--space-7);
+      align-items: center;
+    }
+
+    .section > .screenshot {
+      margin-top: 0;
+    }
+  }
+
+  .screenshot img {
+    display: block;
+    width: 100%;
+    height: auto;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius);
+  }
+
+  .screenshot:hover img {
+    border-color: var(--color-text-faint);
+  }
+
+  /* Show the copy that matches the theme: the toggle's choice (data-theme) if there is one,
+     otherwise the device's setting. */
+  .screenshot .shot-dark {
+    display: none;
+  }
+
+  :global(:root[data-theme='dark']) .screenshot .shot-light {
+    display: none;
+  }
+
+  :global(:root[data-theme='dark']) .screenshot .shot-dark {
+    display: block;
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme])) .screenshot .shot-light {
+      display: none;
+    }
+
+    :global(:root:not([data-theme])) .screenshot .shot-dark {
+      display: block;
+    }
   }
 
   /* Notes: title, then its date underneath. */
