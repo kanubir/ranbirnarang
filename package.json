@@ -14,8 +14,8 @@
     "check": "astro check && astro build && node scripts/check-links.mjs"
   },
   "dependencies": {
-    "@astrojs/sitemap": "^3.7.7",
-    "astro": "^7.3.5"
+    "@astrojs/sitemap": "^3.7.8",
+    "astro": "^7.5.3"
   },
   "allowScripts": {
     "esbuild": true
@@ -23,7 +23,7 @@
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
     "typescript": "^6.0.3",
-    "wrangler": "^4.171.1"
+    "wrangler": "^4.177.0"
   },
   "overrides": {
     "svgo": {
